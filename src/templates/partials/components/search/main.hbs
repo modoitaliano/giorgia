@@ -175,10 +175,8 @@
     }
 
     async function fetchJson(url) {
-      const response = await fetch(url, {
-        cache: 'no-store',
-        headers: { 'Content-Type': 'application/json' }
-      });
+      // The index is on another origin: any header outside the CORS-safelisted ones would force a preflight.
+      const response = await fetch(url, { cache: 'no-store' });
       if (!response.ok) {
         throw new Error(`Failed to fetch ${url}: ${response.status}`);
       }
