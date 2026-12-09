@@ -1,4 +1,7 @@
-<main class='min-h-screen pb-16'>
+<main class='min-h-screen pb-16'{{#if (eq statusVariant 'live')}} data-live-story-poll='true'{{/if}}>
+{{#if liveBlogPosting}}
+<script type='application/ld+json'>{{{jsonString liveBlogPosting}}}</script>
+{{/if}}
 
   {{!-- Hero Image --}}
   {{#if featuredImage.url}}
@@ -49,15 +52,17 @@
     {{!-- Story Header --}}
     <header class='pt-8 pb-8 border-b border-slate-200 dark:border-slate-700'>
       <div class='flex items-center gap-3 mb-4'>
+        {{#unless (eq statusVariant 'offline')}}
         <span class='inline-flex items-center px-3 py-1.5 bg-[#cc0000] text-white text-xs font-bold tracking-[0.08em] uppercase leading-none'>EN VIVO</span>
+        {{/unless}}
         {{#with (lookup categories 0)}}
           <span class='text-xs font-bold uppercase tracking-wider text-[#8f0d00] dark:text-[#ff2e1a]'>{{name}}</span>
         {{/with}}
-        {{#if status}}
-          {{> components/ui/status-badge variant=statusVariant label=status}}
+        {{#if statusLabel}}
+          {{> components/ui/status-badge variant=statusVariant label=statusLabel}}
         {{/if}}
         {{#if updatedAt}}
-          <span class='text-xs text-slate-500 dark:text-slate-400'>Last updated: <span class='article-time' data-timestamp='{{updatedAt}}'>{{formatDate updatedAt}}</span></span>
+          <span class='text-xs text-slate-500 dark:text-slate-400'>Actualizado: <span class='article-time' data-timestamp='{{updatedAt}}'>{{formatDate updatedAt}}</span></span>
         {{/if}}
       </div>
 
@@ -168,4 +173,55 @@
 
     </div>
   </div>
+  {{#if (eq statusVariant 'live')}}
+  <div data-live-story-banner hidden class='fixed inset-x-0 bottom-6 z-50 flex justify-center px-4 pointer-events-none'>
+    <button type='button' data-live-story-reload class='pointer-events-auto inline-flex items-center gap-2 rounded-full bg-[#cc0000] px-5 py-2.5 text-sm font-bold text-white shadow-lg'>
+      <span class='h-2 w-2 rounded-full bg-white animate-pulse'></span>
+      Hay nuevas actualizaciones · Ver
+    </button>
+  </div>
+  <script data-swup-reload-script>
+    (function () {
+      // A live page asks every 30 s whether its own HTML changed (HEAD, never
+      // cached) and offers a reload when it did. It stops when the page is
+      // left, waits while the tab is hidden, and never reloads on its own.
+      if (window.__giorgiaLiveStoryPoll) window.clearInterval(window.__giorgiaLiveStoryPoll);
+      var url = window.location.pathname;
+      var baseline = null;
+      function version(response) {
+        return response.headers.get('etag') || response.headers.get('last-modified') || '';
+      }
+      function check() {
+        var root = document.querySelector('[data-live-story-poll]');
+        if (!root || window.location.pathname !== url) {
+          window.clearInterval(window.__giorgiaLiveStoryPoll);
+          window.__giorgiaLiveStoryPoll = null;
+          return;
+        }
+        if (document.hidden) return;
+        fetch(url, { method: 'HEAD', cache: 'no-store', credentials: 'omit' })
+          .then(function (response) {
+            if (!response.ok) return;
+            var current = version(response);
+            if (!current) return;
+            if (baseline === null) { baseline = current; return; }
+            if (current !== baseline) {
+              var banner = document.querySelector('[data-live-story-banner]');
+              if (banner) banner.hidden = false;
+            }
+          })
+          .catch(function () {});
+      }
+      if (!window.__giorgiaLiveStoryClick) {
+        window.__giorgiaLiveStoryClick = true;
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          if (target && target.closest && target.closest('[data-live-story-reload]')) window.location.reload();
+        });
+      }
+      check();
+      window.__giorgiaLiveStoryPoll = window.setInterval(check, 30000);
+    })();
+  </script>
+  {{/if}}
 </main>

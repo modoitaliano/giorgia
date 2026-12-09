@@ -126,3 +126,28 @@ the retired executable contract, and compare declarative output with the local
 renderer for article, homepage, category, search, and link-in-bio fixtures.
 Deployment and live-runtime verification remain outside this repository's local
 verification boundary.
+
+## Live stories
+
+The `live-story` layout reads three optional document members besides
+`liveStory` and the `liveUpdate` body blocks. A CMS that sends none of them
+gets the page as before: the "EN VIVO" badge, no status badge, no
+structured data and no update check.
+
+- `statusVariant`: `live` or `offline`. `offline` (ended coverage) drops the
+  "EN VIVO" badge; `live` adds the update check below.
+- `statusLabel`: the text of the status badge, in the page's language (for
+  example `En vivo` or `Finalizado`). The badge no longer shows `status`,
+  which is always `published` for a page.
+- `liveBlogPosting`: a schema.org `LiveBlogPosting` object, printed as
+  `application/ld+json` through `jsonString`, which escapes `<`, `>` and `&`
+  so the value cannot close its script. The Storybook renderer's
+  `jsonString` escapes the same characters as Cronkite's.
+
+A live page asks every 30 seconds whether its own HTML changed: a `HEAD`
+request for its path with `cache: 'no-store'`, comparing `ETag` (or
+`Last-Modified`) with the first answer. When it changed, a "Hay nuevas
+actualizaciones" button appears; the page never reloads by itself. The check
+pauses while the tab is hidden, stops when the reader navigates away, and
+runs again after a Swup navigation (`data-swup-reload-script`). It needs no
+JSON feed: the page itself is the source of truth.

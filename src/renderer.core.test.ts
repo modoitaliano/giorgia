@@ -91,6 +91,7 @@ describe('renderer.core helpers', () => {
     expect(helper('coalesce')(null, undefined, {})).toBeNull();
     expect(helper('jsonString')(undefined)).toBe('null');
     expect(helper('jsonString')({ a: 1 })).toBe('{"a":1}');
+    expect(helper('jsonString')('</script>&\u2028')).toBe('"\\u003c/script\\u003e\\u0026\\u2028"');
   });
 
   it('formats dates in the New York zone and tolerates bad input', async () => {

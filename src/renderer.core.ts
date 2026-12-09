@@ -126,9 +126,10 @@ function registerHelpers(): void {
       return encodeURIComponent(String(value));
     });
   });
+  // As Cronkite's: `<`, `>`, `&` and the line separators are \u-escaped, so the value is safe inside a <script>.
   Handlebars.registerHelper('jsonString', (value: unknown) => {
     if (value === undefined) return 'null';
-    return JSON.stringify(value);
+    return JSON.stringify(value).replace(/[<>&\u2028\u2029]/g, (character) => `\\u${character.charCodeAt(0).toString(16).padStart(4, '0')}`);
   });
   Handlebars.registerHelper('resolveHeadTitle', (doc: unknown) => {
     if (!doc || typeof doc !== 'object') return 'ModoItaliano';

@@ -128,6 +128,49 @@ describe('live-story layout', () => {
     expect(html).toContain("src='https://cdn.example/b.jpg'");
     expect(html.match(/class='carousel-dot /g)).toHaveLength(3);
   });
+
+  const posting = {
+    '@context': 'https://schema.org',
+    '@type': 'LiveBlogPosting',
+    headline: 'Sanremo </script><b>',
+    coverageStartTime: '2026-11-23T10:00:00Z',
+    liveBlogUpdate: [{ '@type': 'BlogPosting', headline: 'Se abre el telón', datePublished: '2026-11-23T10:05:00Z' }],
+  };
+  const updates = [
+    { type: 'liveUpdate', timestamp: '2026-11-23T10:05:00Z', headline: 'Se abre el telón', html: '<p>Empieza.</p>' },
+  ];
+
+  it('marks live coverage, labels it, prints its LiveBlogPosting safely and polls for new updates', () => {
+    const html = page({ ...story, body: updates, statusVariant: 'live', statusLabel: 'En vivo', liveBlogPosting: posting });
+    expect(html).toContain('EN VIVO');
+    expect(html).toContain('<span>En vivo</span>');
+    expect(html).not.toContain('<span>published</span>');
+    expect(html).toContain('Se abre el telón');
+    const ld = html.match(/<script type='application\/ld\+json'>([\s\S]*?)<\/script>/);
+    expect(ld).not.toBeNull();
+    expect(ld![1]).not.toContain('</script>');
+    expect(JSON.parse(ld![1])).toEqual(posting);
+    expect(html).toContain("data-live-story-poll='true'");
+    expect(html).toContain('data-live-story-banner hidden');
+    expect(html).toContain("method: 'HEAD', cache: 'no-store'");
+    expect(html).toContain('data-swup-reload-script');
+  });
+
+  it('shows ended coverage without the live badge or the poller', () => {
+    const html = page({ ...story, body: updates, statusVariant: 'offline', statusLabel: 'Finalizado', liveBlogPosting: posting });
+    expect(html).not.toContain('EN VIVO');
+    expect(html).toContain('<span>Finalizado</span>');
+    expect(html).not.toContain('data-live-story-poll');
+    expect(html).not.toContain('data-live-story-banner');
+    expect(html).toContain('application/ld+json');
+  });
+
+  it('keeps the live badge and prints no structured data or poller for a story without a state', () => {
+    const html = page(story);
+    expect(html).toContain('EN VIVO');
+    expect(html).not.toContain('application/ld+json');
+    expect(html).not.toContain('data-live-story-poll');
+  });
 });
 
 describe('media layout', () => {
