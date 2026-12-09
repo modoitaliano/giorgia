@@ -143,9 +143,10 @@ describe('live-story layout', () => {
   it('marks live coverage, labels it, prints its LiveBlogPosting safely and polls for new updates', () => {
     const html = page({ ...story, body: updates, statusVariant: 'live', statusLabel: 'En vivo', liveBlogPosting: posting });
     expect(html).toContain('EN VIVO');
-    expect(html).toContain('<span>En vivo</span>');
+    expect(html).not.toContain('<span>En vivo</span>');
     expect(html).not.toContain('<span>published</span>');
     expect(html).toContain('Se abre el telón');
+    expect(html).toContain("data-timestamp='2026-11-23T10:05:00Z'");
     const ld = html.match(/<script type='application\/ld\+json'>([\s\S]*?)<\/script>/);
     expect(ld).not.toBeNull();
     expect(ld![1]).not.toContain('</script>');

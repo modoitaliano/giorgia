@@ -58,9 +58,9 @@
         {{#with (lookup categories 0)}}
           <span class='text-xs font-bold uppercase tracking-wider text-[#8f0d00] dark:text-[#ff2e1a]'>{{name}}</span>
         {{/with}}
-        {{#if statusLabel}}
+        {{#if statusLabel}}{{#unless (eq statusVariant 'live')}}
           {{> components/ui/status-badge variant=statusVariant label=statusLabel}}
-        {{/if}}
+        {{/unless}}{{/if}}
         {{#if updatedAt}}
           <span class='text-xs text-slate-500 dark:text-slate-400'>Actualizado: <span class='article-time' data-timestamp='{{updatedAt}}'>{{formatDate updatedAt}}</span></span>
         {{/if}}
@@ -112,7 +112,7 @@
               <div class='absolute left-[7px] top-5 bottom-0 w-0.5 bg-slate-200 dark:bg-slate-700'></div>
               {{/unless}}
               <div class='flex flex-col gap-1'>
-                <time class='text-sm font-semibold text-[#0ea5e9] dark:text-[#4FC3F7]'>{{formatDate timestamp}}</time>
+                <time class='article-time text-sm font-semibold text-[#0ea5e9] dark:text-[#4FC3F7]' datetime='{{timestamp}}' data-timestamp='{{timestamp}}'>{{formatDate timestamp}}</time>
                 {{#if headline}}
                 <h2 class='text-xl font-bold font-encode text-slate-900 dark:text-slate-100 leading-snug mt-1'>
                   {{headline}}
