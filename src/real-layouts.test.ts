@@ -166,6 +166,19 @@ describe('live-story layout', () => {
     expect(html).toContain('application/ld+json');
   });
 
+  it("drops the hero image when the event's photos fill the header", () => {
+    const html = page({
+      ...story,
+      featuredImage: { url: 'https://cdn.example/hero.jpg', alt: 'La portada' },
+      headerSlides: [{ url: 'https://cdn.example/hero.jpg' }, { url: 'https://cdn.example/update.jpg' }],
+    });
+    expect(html).not.toContain("alt='La portada'");
+    expect(html).toContain('background-image: url("https://cdn.example/hero.jpg")');
+    expect(html).toContain("data-bg='https://cdn.example/update.jpg'");
+    // The now-playing card hangs below the header; with no hero image under it, the story header clears it.
+    expect(html).toContain("style='padding-top: 5rem;'");
+  });
+
   it('keeps the live badge and prints no structured data or poller for a story without a state', () => {
     const html = page(story);
     expect(html).toContain('EN VIVO');

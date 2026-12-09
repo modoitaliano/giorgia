@@ -3,7 +3,8 @@
 <script type='application/ld+json'>{{{jsonString liveBlogPosting}}}</script>
 {{/if}}
 
-  {{!-- Hero Image --}}
+  {{!-- Hero Image: none when the event's photos fill the header slideshow --}}
+  {{#unless headerSlides.[0].url}}
   {{#if featuredImage.url}}
   <section class='relative w-full overflow-hidden'>
     <div class='hidden lg:block absolute inset-0 pointer-events-none' aria-hidden='true'>
@@ -46,11 +47,12 @@
     </div>
   </section>
   {{/if}}
+  {{/unless}}
 
   <div class='max-w-screen-xl mx-auto px-4 xl:px-8'>
 
     {{!-- Story Header --}}
-    <header class='pt-8 pb-8 border-b border-slate-200 dark:border-slate-700'>
+    <header class='pt-8 pb-8 border-b border-slate-200 dark:border-slate-700'{{#if headerSlides.[0].url}} style='padding-top: 5rem;'{{/if}}>
       <div class='flex items-center gap-3 mb-4'>
         {{#unless (eq statusVariant 'offline')}}
         <span class='inline-flex items-center px-3 py-1.5 bg-[#cc0000] text-white text-xs font-bold tracking-[0.08em] uppercase leading-none'>EN VIVO</span>

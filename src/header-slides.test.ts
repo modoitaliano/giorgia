@@ -185,3 +185,35 @@ describe('header slide rotation script', () => {
     expect(h.fetched.filter((url) => url.endsWith('/1.avif'))).toHaveLength(2);
   });
 });
+
+describe("a document's own header slides", () => {
+  const slides = [
+    { url: 'https://cdn.example.test/event/1.jpg' },
+    { url: 'https://cdn.example.test/event/2.jpg' },
+    { url: 'https://cdn.example.test/event/3.jpg' },
+  ];
+  const own = render({ ...page, headerSlides: slides } as CanonicalArticle);
+  const ownTags = own.match(/<div data-radio-slide[^>]*><\/div>/g) ?? [];
+
+  it("replaces the station's slides, the first inline and the rest deferred, with the same tint", () => {
+    expect(ownTags).toHaveLength(3);
+    expect(own).not.toContain('macondostack-alcantara-assets.s3.amazonaws.com/artwork/header-1600');
+    expect(ownTags[0]).toContain('background-image: url("https://cdn.example.test/event/1.jpg")');
+    expect(ownTags[0]).toContain('is-active');
+    expect(ownTags[1]).toContain("data-bg='https://cdn.example.test/event/2.jpg'");
+    expect(ownTags[2]).toContain("data-bg='https://cdn.example.test/event/3.jpg'");
+    for (const tag of ownTags) expect(tag).toContain('blur-[2px]');
+    expect(own).toContain('background: rgba(10, 18, 52, 0.7)');
+  });
+
+  it('shows at most twelve', () => {
+    const many = Array.from({ length: 15 }, (_, index) => ({ url: `https://cdn.example.test/event/${index}.jpg` }));
+    const tags = render({ ...page, headerSlides: many } as CanonicalArticle).match(/<div data-radio-slide[^>]*><\/div>/g) ?? [];
+    expect(tags).toHaveLength(12);
+  });
+
+  it("keeps the station's slides for an empty list", () => {
+    const tags = render({ ...page, headerSlides: [] } as CanonicalArticle).match(/<div data-radio-slide[^>]*><\/div>/g) ?? [];
+    expect(tags).toHaveLength(12);
+  });
+});
