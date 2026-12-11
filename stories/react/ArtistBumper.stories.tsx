@@ -7,8 +7,11 @@ import {
   ARTIST_BUMPER_FPS,
   ARTIST_BUMPER_HEIGHT,
   ARTIST_BUMPER_WIDTH,
+  ARTIST_MINI_BUMPER_DURATION_IN_FRAMES,
   ArtistBumper,
+  ArtistMiniBumper,
   robArtistBumperProps,
+  robArtistMiniBumperProps,
 } from '../../src/video/ArtistBumper';
 
 const meta: Meta = {
@@ -33,10 +36,10 @@ const meta: Meta = {
     const root = createRoot(container);
     root.render(
       <Player
-        component={ArtistBumper}
+        component={args.mini ? ArtistMiniBumper : ArtistBumper}
         acknowledgeRemotionLicense
-        inputProps={robArtistBumperProps}
-        durationInFrames={ARTIST_BUMPER_DURATION_IN_FRAMES}
+        inputProps={args.mini ? robArtistMiniBumperProps : robArtistBumperProps}
+        durationInFrames={args.mini ? ARTIST_MINI_BUMPER_DURATION_IN_FRAMES : ARTIST_BUMPER_DURATION_IN_FRAMES}
         compositionWidth={ARTIST_BUMPER_WIDTH}
         compositionHeight={ARTIST_BUMPER_HEIGHT}
         fps={ARTIST_BUMPER_FPS}
@@ -65,5 +68,15 @@ export const CompleteBumper: StoryObj = {
     autoPlay: true,
     loop: false,
     initiallyMuted: true,
+  },
+};
+
+/** Artist only: no song and no "In onda ora" card, for announcing artists before their songs are known. */
+export const MiniBumper: StoryObj = {
+  args: {
+    autoPlay: true,
+    loop: false,
+    initiallyMuted: true,
+    mini: true,
   },
 };

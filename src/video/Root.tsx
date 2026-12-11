@@ -5,8 +5,11 @@ import {
   ARTIST_BUMPER_FPS,
   ARTIST_BUMPER_HEIGHT,
   ARTIST_BUMPER_WIDTH,
+  ARTIST_MINI_BUMPER_DURATION_IN_FRAMES,
   ArtistBumper,
+  ArtistMiniBumper,
   robArtistBumperProps,
+  robArtistMiniBumperProps,
 } from "./ArtistBumper.js";
 import { getDurationInFrames, ShortVideo } from "./ShortVideo.js";
 import type { ShortVideoProps } from "./types.js";
@@ -64,6 +67,15 @@ export function RemotionRoot() {
         component={ArtistBumper}
         defaultProps={robArtistBumperProps}
         durationInFrames={ARTIST_BUMPER_DURATION_IN_FRAMES}
+        fps={ARTIST_BUMPER_FPS}
+        width={ARTIST_BUMPER_WIDTH}
+        height={ARTIST_BUMPER_HEIGHT}
+      />
+      <Composition
+        id="ModoItalianoArtistMiniBumper"
+        component={ArtistMiniBumper}
+        defaultProps={robArtistMiniBumperProps}
+        durationInFrames={ARTIST_MINI_BUMPER_DURATION_IN_FRAMES}
         fps={ARTIST_BUMPER_FPS}
         width={ARTIST_BUMPER_WIDTH}
         height={ARTIST_BUMPER_HEIGHT}

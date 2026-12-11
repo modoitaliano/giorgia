@@ -53,3 +53,15 @@ export type ArtistBumperProps = Record<string, unknown> & {
   creditLines?: readonly [string, string];
   siteUrl?: string;
 };
+
+/** The mini bumper's props: the full bumper's, without the song (`songTitle` is ignored when given). */
+export type ArtistMiniBumperProps = Record<string, unknown> & {
+  artist: string;
+  songTitle?: string;
+  images: ArtistBumperImages;
+  audioUrl?: string | null;
+  eyebrow?: string;
+  contentType?: string;
+  creditLines?: readonly [string, string];
+  siteUrl?: string;
+};

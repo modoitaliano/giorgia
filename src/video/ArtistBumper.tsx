@@ -6,7 +6,7 @@ import "@fontsource/barlow-condensed/800.css";
 
 import React from "react";
 import { AbsoluteFill, Audio, Img, interpolate, useCurrentFrame } from "remotion";
-import type { ArtistBumperImages, ArtistBumperProps } from "./types.js";
+import type { ArtistBumperImages, ArtistBumperProps, ArtistMiniBumperProps } from "./types.js";
 
 export const ARTIST_BUMPER_FPS = 30;
 export const ARTIST_BUMPER_DURATION_IN_FRAMES = 360;
@@ -26,6 +26,14 @@ const robImageTwo = new URL("./assets/rob/rob-02.png", import.meta.url).href;
 const robImageThree = new URL("./assets/rob/rob-03.png", import.meta.url).href;
 const robImageFour = new URL("./assets/rob/rob-04.png", import.meta.url).href;
 const robAudio = new URL("./assets/rob/bumper-audio.webm", import.meta.url).href;
+
+/**
+ * The mini bumper: the full bumper's opening and its artist card, and nothing after. It names the artist only (no
+ * song, no "In onda ora" card), for announcing artists before their songs are known.
+ */
+export const ARTIST_MINI_BUMPER_DURATION_IN_FRAMES = ARTIST_BUMPER_TIMELINE.onAir[0];
+/** The label over the mini bumper's credits when none is given. */
+export const ARTIST_MINI_BUMPER_DEFAULT_CONTENT_TYPE = "Artista";
 
 export const robArtistBumperProps: ArtistBumperProps = {
   artist: "ROB",
@@ -183,7 +191,8 @@ function EditorialGrade({ reveal }: { reveal: boolean }) {
 
 function IdentityCard({ props }: { props: ArtistBumperProps }) {
   const artistSize = fitText(props.artist, 1080, 222, 88, 0.52);
-  const titleSize = fitText(props.songTitle, 1055, 58, 34, 0.62);
+  const songTitle = props.songTitle.trim();
+  const titleSize = fitText(songTitle, 1055, 58, 34, 0.62);
   const credits = props.creditLines ?? ["", ""];
 
   return (
@@ -223,19 +232,21 @@ function IdentityCard({ props }: { props: ArtistBumperProps }) {
       >
         {props.artist}
       </div>
-      <div
-        style={{
-          fontFamily: "Barlow, sans-serif",
-          fontSize: titleSize,
-          fontWeight: 700,
-          letterSpacing: "0.18em",
-          marginTop: 24,
-          textTransform: "uppercase",
-          whiteSpace: "nowrap",
-        }}
-      >
-        {props.songTitle}
-      </div>
+      {songTitle ? (
+        <div
+          style={{
+            fontFamily: "Barlow, sans-serif",
+            fontSize: titleSize,
+            fontWeight: 700,
+            letterSpacing: "0.18em",
+            marginTop: 24,
+            textTransform: "uppercase",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {songTitle}
+        </div>
+      ) : null}
       <div
         style={{
           borderTop: "2px solid rgba(255,255,255,.4)",
@@ -351,3 +362,38 @@ export function ArtistBumper(props: ArtistBumperProps) {
     </AbsoluteFill>
   );
 }
+
+type ArtistMiniBumperFrameProps = ArtistMiniBumperProps & {
+  frame: number;
+  imageComponent?: React.ElementType<{ src: string; style?: React.CSSProperties }>;
+};
+
+/** One frame of the mini bumper: the full bumper's frame without a song, holding the artist card at its end. */
+export function ArtistMiniBumperFrame({ frame, songTitle: _songTitle, contentType, ...props }: ArtistMiniBumperFrameProps) {
+  return (
+    <ArtistBumperFrame
+      {...props}
+      songTitle=""
+      contentType={contentType?.trim() || ARTIST_MINI_BUMPER_DEFAULT_CONTENT_TYPE}
+      frame={Math.min(frame, ARTIST_MINI_BUMPER_DURATION_IN_FRAMES - 1)}
+    />
+  );
+}
+
+export function ArtistMiniBumper(props: ArtistMiniBumperProps) {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <ArtistMiniBumperFrame frame={frame} imageComponent={Img} {...props} />
+      {props.audioUrl ? <Audio src={props.audioUrl} /> : null}
+    </AbsoluteFill>
+  );
+}
+
+export const robArtistMiniBumperProps: ArtistMiniBumperProps = {
+  artist: robArtistBumperProps.artist,
+  images: robArtistBumperProps.images,
+  eyebrow: "ModoItaliano presenta",
+  contentType: "Sanremo 2027",
+  creditLines: ["Big in gara", "77° Festival della Canzone Italiana"],
+};

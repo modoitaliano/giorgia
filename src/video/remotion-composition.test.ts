@@ -34,7 +34,7 @@ vi.mock("remotion", async (importOriginal) => {
 });
 
 const { ShortVideo } = await import("./ShortVideo.js");
-const { ArtistBumper, ArtistBumperFrame, robArtistBumperProps, validateArtistBumperImages } = await import("./ArtistBumper.js");
+const { ARTIST_MINI_BUMPER_DURATION_IN_FRAMES, ArtistBumper, ArtistBumperFrame, ArtistMiniBumper, ArtistMiniBumperFrame, robArtistBumperProps, robArtistMiniBumperProps, validateArtistBumperImages } = await import("./ArtistBumper.js");
 const { RemotionRoot } = await import("./Root.js");
 
 const brand = { name: "Brand", siteUrl: "https://example.test/" };
@@ -136,10 +136,46 @@ describe("ArtistBumper composition", () => {
   });
 });
 
+describe("ArtistMiniBumper composition", () => {
+  const images = ["a", "b", "c", "d"] as const;
+
+  it("ends on the artist card: no song and no on-air card, held past its end", () => {
+    expect(ARTIST_MINI_BUMPER_DURATION_IN_FRAMES).toBe(221);
+    for (const frame of [100, 220, 300, 359]) {
+      const html = render(createElement(ArtistMiniBumperFrame, { artist: "ARTISTA", songTitle: "Hidden song", images, frame }));
+      expect(html).toContain("ARTISTA");
+      expect(html).toContain("Artista");
+      expect(html).not.toContain("Hidden song");
+      expect(html).not.toContain("In onda ora");
+      expect(html).not.toContain("modoitaliano.fm");
+    }
+  });
+
+  it("opens on the same hard cuts, keeps custom copy, and plays audio only when given", () => {
+    state.frame = 10;
+    const opening = render(createElement(ArtistMiniBumper, robArtistMiniBumperProps));
+    expect(opening).toContain(`src="${robArtistMiniBumperProps.images[0]}"`);
+    expect(opening).not.toContain("<audio");
+    state.frame = 150;
+    const identity = render(createElement(ArtistMiniBumper, { ...robArtistMiniBumperProps, audioUrl: "song.webm" }));
+    expect(identity).toContain("<audio");
+    expect(identity).toContain("Sanremo 2027");
+    expect(identity).toContain("Big in gara");
+    expect(render(createElement(ArtistMiniBumperFrame, { artist: "A", images, contentType: "  ", frame: 150 }))).toContain("Artista");
+  });
+
+  it("drops the song line of the full bumper when the title is blank", () => {
+    const html = render(createElement(ArtistBumperFrame, { artist: "ARTIST", songTitle: "  ", images, frame: 100 }));
+    expect(html).toContain("ARTIST");
+    expect(html).toContain("Singolo");
+  });
+});
+
 describe("Remotion root", () => {
   it("registers both compositions and derives short-video metadata from its slides", () => {
     render(createElement(RemotionRoot));
-    expect(state.compositions.map((c) => c.id)).toEqual(["ModoItalianoShort", "ModoItalianoArtistBumper"]);
+    expect(state.compositions.map((c) => c.id)).toEqual(["ModoItalianoShort", "ModoItalianoArtistBumper", "ModoItalianoArtistMiniBumper"]);
+    expect(state.compositions[2].durationInFrames).toBe(221);
     const short = state.compositions[0];
     expect(short.durationInFrames).toBe(300);
     expect(short.calculateMetadata({ props: { slides: [...slides] } })).toEqual({ durationInFrames: 210, fps: 30, width: 1080, height: 1920 });
