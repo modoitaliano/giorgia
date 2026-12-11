@@ -127,7 +127,7 @@ export async function main(rootArgument?: string, evidenceArgument?: string): Pr
       const assetErrors = diagnostics.consoleErrors.filter(text => /MIME|stylesheet|giorgia-navigation|\/content\/fonts\//i.test(text));
       assert.deepEqual(assetErrors, [], id);
       if (id.startsWith('pages-')) {
-        assert(await page.evaluate(() => [...document.styleSheets].some(sheet => sheet.href?.endsWith('/content/styles/giorgia.css') && sheet.cssRules.length > 0)), `Page stylesheet not applied: ${id}`);
+        assert(await page.evaluate(() => [...document.styleSheets].some(sheet => new URL(sheet.href ?? '', location.href).pathname.endsWith('/content/styles/giorgia.css') && sheet.cssRules.length > 0)), `Page stylesheet not applied: ${id}`);
         assert(await page.evaluate(async () => (await document.fonts.load('16px Barlow')).length > 0), `Packaged Barlow font not loaded: ${id}`);
       }
       report.fixtures.push({ id, ...diagnostics });
