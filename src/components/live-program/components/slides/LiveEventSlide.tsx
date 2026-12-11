@@ -1,4 +1,4 @@
-import { GIORGIA } from '../../tv/giorgiaBroadcast.js';
+import { GIORGIA, GiorgiaMark } from '../../tv/giorgiaBroadcast.js';
 import { useMemo, useRef, useState, useEffect, useCallback } from 'react';
 import { FastAverageColor } from 'fast-average-color';
 import qrcode from 'qrcode-generator';
@@ -125,7 +125,7 @@ export function LiveEventSlide({ event, progress, language }: LiveEventSlideProp
         <div className='col-span-7 relative h-full flex flex-col justify-center p-16 pl-12'>
           <div className='flex items-start gap-4 mb-8'>
             <div className='bg-[#ed0076] text-white px-4 py-2 shadow-lg'>
-              <SecondBellIcon size={32} />
+              <GiorgiaMark width={72} keySafe />
             </div>
             <h2 className="text-white/60 text-2xl font-semibold uppercase tracking-[0.12em] font-['Barlow_Condensed']">ACTUALIZACIONES EN VIVO</h2>
           </div>
@@ -141,13 +141,3 @@ export function LiveEventSlide({ event, progress, language }: LiveEventSlideProp
   );
 }
 
-function SecondBellIcon({ size }: { size: number }) {
-  return (
-    <svg width={size} height={size} viewBox='0 0 24 24' fill='none' stroke='currentColor' strokeWidth='2' strokeLinecap='round' strokeLinejoin='round'>
-      <path d='M10.268 21a2 2 0 0 0 3.464 0' />
-      <path d='M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326' />
-      <path d='M4 2C2.8 3.7 2 5.7 2 8' />
-      <path d='M22 8a10 10 0 0 0-2-6' />
-    </svg>
-  );
-}

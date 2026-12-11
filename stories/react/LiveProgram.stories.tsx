@@ -61,7 +61,7 @@ export const RadioSceneWithoutClocks: StoryObj = {
   }
 };
 
-/** The same radio scene listing Alcantara's fifthbell-corner: clocks and bell draw over the player. */
+/** The same radio scene with Alcantara's corner layer: the clocks and the Giorgia ident draw over the player. */
 export const RadioSceneWithCornerClock: StoryObj = {
   args: {
     programId: 'modoitaliano',

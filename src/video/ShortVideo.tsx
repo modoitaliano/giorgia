@@ -42,7 +42,7 @@ function Background({
   return (
     <AbsoluteFill
       style={{
-        background: `linear-gradient(145deg, ${brand.primaryColor ?? "#b21100"}, ${brand.secondaryColor ?? "#111827"})`,
+        background: `linear-gradient(145deg, ${brand.primaryColor ?? "#ed0076"}, ${brand.secondaryColor ?? "#111827"})`,
       }}
     >
       {source ? (

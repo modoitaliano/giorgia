@@ -20,7 +20,7 @@ const defaultProps: ShortVideoProps = {
   brand: {
     name: "ModoItaliano",
     siteUrl: "https://modoitaliano.fm",
-    primaryColor: "#b21100",
+    primaryColor: "#ed0076",
     secondaryColor: "#111827",
   },
   slides: [

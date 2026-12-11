@@ -37,13 +37,13 @@
     letter-spacing: 0.05em;
     font-size: 0.75rem;
     line-height: 1rem;
-    color: #b21100;
+    color: #ed0076;
     /* Default kicker color */
   }
 
   /* Dark mode kicker override */
   .dark .kicker {
-    color: #ff2e1a;
+    color: #ff3c9d;
   }
 
   /* Ensure consistent width to prevent layout shifts */
