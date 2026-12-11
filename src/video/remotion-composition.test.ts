@@ -159,9 +159,19 @@ describe("ArtistMiniBumper composition", () => {
     state.frame = 150;
     const identity = render(createElement(ArtistMiniBumper, { ...robArtistMiniBumperProps, audioUrl: "song.webm" }));
     expect(identity).toContain("<audio");
-    expect(identity).toContain("Sanremo 2027");
-    expect(identity).toContain("Big in gara");
+    expect(identity).toContain("In gara a Sanremo 77");
+    expect(identity).toContain("77° Festival della Canzone Italiana");
     expect(render(createElement(ArtistMiniBumperFrame, { artist: "A", images, contentType: "  ", frame: 150 }))).toContain("Artista");
+  });
+
+  it("shows a named event wordmark at the right end of the header, and nothing for an unknown or missing name", () => {
+    const marked = render(createElement(ArtistMiniBumperFrame, { artist: "A", images, headerMark: "sanremo77", frame: 10 }));
+    expect(marked).toContain('alt="Sanremo 77"');
+    expect(marked).toContain("sanremo77-white.svg");
+    expect(marked).toContain("margin-left:auto");
+    for (const headerMark of [undefined, null, "", "toString", "sanremo99"]) {
+      expect(render(createElement(ArtistMiniBumperFrame, { artist: "A", images, headerMark, frame: 10 }))).not.toContain("<img alt=");
+    }
   });
 
   it("drops the song line of the full bumper when the title is blank", () => {

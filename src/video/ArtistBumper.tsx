@@ -28,6 +28,30 @@ const robImageFour = new URL("./assets/rob/rob-04.png", import.meta.url).href;
 const robAudio = new URL("./assets/rob/bumper-audio.webm", import.meta.url).href;
 
 /**
+ * Event wordmarks a bumper can show at the right end of its header, by name. Each is a transparent SVG traced from
+ * the event's own lettering: `white` goes on the bumper's dark header, `black` is kept for light backgrounds.
+ */
+export const ARTIST_BUMPER_HEADER_MARKS = {
+  sanremo77: {
+    label: "Sanremo 77",
+    white: new URL("./assets/sanremo77/sanremo77-white.svg", import.meta.url).href,
+    black: new URL("./assets/sanremo77/sanremo77-black.svg", import.meta.url).href,
+    aspectRatio: 1418.12 / 291.21,
+  },
+} as const;
+
+export type ArtistBumperHeaderMark = keyof typeof ARTIST_BUMPER_HEADER_MARKS;
+
+/** The header mark named, or null when none is named or the name is unknown. */
+export function resolveArtistBumperHeaderMark(name: unknown) {
+  return typeof name === "string" && Object.hasOwn(ARTIST_BUMPER_HEADER_MARKS, name)
+    ? ARTIST_BUMPER_HEADER_MARKS[name as ArtistBumperHeaderMark]
+    : null;
+}
+
+const HEADER_MARK_HEIGHT = 50;
+
+/**
  * The mini bumper: the full bumper's opening and its artist card, and nothing after. It names the artist only (no
  * song, no "In onda ora" card), for announcing artists before their songs are known.
  */
@@ -135,7 +159,8 @@ function fitText(
   );
 }
 
-function ProgramHeader({ eyebrow }: { eyebrow: string }) {
+function ProgramHeader({ eyebrow, headerMark }: { eyebrow: string; headerMark?: unknown }) {
+  const mark = resolveArtistBumperHeaderMark(headerMark);
   return (
     <div
       style={{
@@ -163,6 +188,19 @@ function ProgramHeader({ eyebrow }: { eyebrow: string }) {
       >
         {eyebrow}
       </span>
+      {mark ? (
+        <img
+          alt={mark.label}
+          src={mark.white}
+          style={{
+            display: "block",
+            filter: "drop-shadow(0 3px 16px rgba(0,0,0,.65))",
+            height: HEADER_MARK_HEIGHT,
+            marginLeft: "auto",
+            width: Math.round(HEADER_MARK_HEIGHT * mark.aspectRatio),
+          }}
+        />
+      ) : null}
       <div
         style={{
           background: "rgba(255,255,255,.42)",
@@ -347,7 +385,7 @@ export function ArtistBumperFrame({
     <AbsoluteFill style={{ background: "#09102f", color: "white", overflow: "hidden" }}>
       <ImageComponent src={activeImage} style={hardCutImageStyle} />
       <EditorialGrade reveal={segment === "IDENTITY"} />
-      <ProgramHeader eyebrow={props.eyebrow ?? "ModoItaliano presenta"} />
+      <ProgramHeader eyebrow={props.eyebrow ?? "ModoItaliano presenta"} headerMark={props.headerMark} />
       {segment === "IDENTITY" ? <IdentityCard props={props} /> : null}
     </AbsoluteFill>
   );
@@ -394,6 +432,7 @@ export const robArtistMiniBumperProps: ArtistMiniBumperProps = {
   artist: robArtistBumperProps.artist,
   images: robArtistBumperProps.images,
   eyebrow: "ModoItaliano presenta",
-  contentType: "Sanremo 2027",
-  creditLines: ["Big in gara", "77° Festival della Canzone Italiana"],
+  contentType: "Big",
+  creditLines: ["In gara a Sanremo 77", "77° Festival della Canzone Italiana"],
+  headerMark: "sanremo77",
 };

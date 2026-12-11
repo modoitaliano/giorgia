@@ -52,6 +52,8 @@ export type ArtistBumperProps = Record<string, unknown> & {
   contentType?: string;
   creditLines?: readonly [string, string];
   siteUrl?: string;
+  /** An event wordmark shown at the right end of the header, by name (see `ARTIST_BUMPER_HEADER_MARKS`). */
+  headerMark?: string | null;
 };
 
 /** The mini bumper's props: the full bumper's, without the song (`songTitle` is ignored when given). */
@@ -64,4 +66,6 @@ export type ArtistMiniBumperProps = Record<string, unknown> & {
   contentType?: string;
   creditLines?: readonly [string, string];
   siteUrl?: string;
+  /** An event wordmark shown at the right end of the header, by name (see `ARTIST_BUMPER_HEADER_MARKS`). */
+  headerMark?: string | null;
 };
