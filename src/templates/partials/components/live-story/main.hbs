@@ -58,7 +58,7 @@
         <span class='inline-flex items-center px-3 py-1.5 bg-[#cc0000] text-white text-xs font-bold tracking-[0.08em] uppercase leading-none'>EN VIVO</span>
         {{/unless}}
         {{#with (lookup categories 0)}}
-          <span class='text-xs font-bold uppercase tracking-wider text-[#8f0d00] dark:text-[#ff2e1a]'>{{name}}</span>
+          <span class='text-xs font-bold uppercase tracking-wider text-[#b00058] dark:text-[#ff3c9d]'>{{name}}</span>
         {{/with}}
         {{#if statusLabel}}{{#unless (eq statusVariant 'live')}}
           {{> components/ui/status-badge variant=statusVariant label=statusLabel}}

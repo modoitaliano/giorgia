@@ -6,12 +6,12 @@
           <img src='{{featuredImage.url}}' alt='{{featuredImage.alt}}' class='w-full h-full object-cover transition-transform duration-500 hover:scale-105'{{#if featuredImage.variants}} srcset='{{#each featuredImage.variants}}{{url}} {{width}}w{{#unless @last}}, {{/unless}}{{/each}}{{#if featuredImage.width}}, {{featuredImage.url}} {{featuredImage.width}}w{{/if}}' sizes='(min-width: 1024px) 66vw, 100vw'{{/if}}{{#if featuredImage.width}}{{#if featuredImage.height}} width='{{featuredImage.width}}' height='{{featuredImage.height}}'{{/if}}{{/if}} />
         </a>
 
-        <div class='flex items-center text-xs font-bold uppercase tracking-wider text-[#8f0d00] mb-3'>
+        <div class='flex items-center text-xs font-bold uppercase tracking-wider text-[#b00058] mb-3'>
           <span>{{#with (lookup categories 0)}}{{name}}{{/with}}</span>
         </div>
 
         <h2 class='text-4xl font-bold leading-tight text-slate-900 dark:text-slate-100 mb-4 font-encode'>
-          <a href='{{url}}' class='hover:underline decoration-[#b21100]'>{{title}}</a>
+          <a href='{{url}}' class='hover:underline decoration-[#ed0076]'>{{title}}</a>
         </h2>
 
         <p class='text-slate-600 dark:text-slate-400 font-sans leading-relaxed line-clamp-3 text-xl mb-3'>{{excerpt}}</p>
@@ -26,7 +26,7 @@
             <img src='{{featuredImage.url}}' alt='{{featuredImage.alt}}' class='w-full h-full object-cover transition-transform duration-500 group-hover:scale-105'{{#if featuredImage.variants}} srcset='{{#each featuredImage.variants}}{{url}} {{width}}w{{#unless @last}}, {{/unless}}{{/each}}{{#if featuredImage.width}}, {{featuredImage.url}} {{featuredImage.width}}w{{/if}}' sizes='(min-width: 768px) 33vw, 100vw'{{/if}}{{#if featuredImage.width}}{{#if featuredImage.height}} width='{{featuredImage.width}}' height='{{featuredImage.height}}'{{/if}}{{/if}} loading='lazy' />
           </a>
           <div class='space-y-2'>
-            <span class='text-xs font-bold text-[#8f0d00] uppercase tracking-wider'>{{#with (lookup categories 0)}}{{name}}{{/with}}</span>
+            <span class='text-xs font-bold text-[#b00058] uppercase tracking-wider'>{{#with (lookup categories 0)}}{{name}}{{/with}}</span>
             <h3 class='text-2xl font-bold font-encode leading-tight text-slate-900 dark:text-slate-100 group-hover:underline'>
               <a href='{{url}}'>{{title}}</a>
             </h3>

@@ -2,12 +2,12 @@
   <div class='container mx-auto px-4 pt-8'>
     <div class='grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch'>
       <div class='lg:col-span-12 xl:col-span-5 flex flex-col justify-center space-y-4 pt-2 order-2 lg:order-1'>
-        <span class='kicker text-[#8f0d00] dark:text-[#ff2e1a] text-xs font-bold uppercase tracking-widest mb-1 block relative pl-3 before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-2 before:h-2 before:bg-[#b21100] before:rounded-sm'>
+        <span class='kicker text-[#b00058] dark:text-[#ff3c9d] text-xs font-bold uppercase tracking-widest mb-1 block relative pl-3 before:absolute before:left-0 before:top-1/2 before:-translate-y-1/2 before:w-2 before:h-2 before:bg-[#ed0076] before:rounded-sm'>
           Noticia principal
         </span>
 
         <h1 class='headline text-4xl lg:text-5xl xl:text-6xl font-bold text-slate-900 dark:text-slate-100 tracking-tight leading-[1] font-encode'>
-          <a href='{{url}}' class='hover:underline decoration-4 decoration-[#b21100]/20 underline-offset-4'>{{title}}</a>
+          <a href='{{url}}' class='hover:underline decoration-4 decoration-[#ed0076]/20 underline-offset-4'>{{title}}</a>
         </h1>
 
         <p class='deck text-lg md:text-xl text-slate-600 dark:text-slate-400 font-sans leading-relaxed mt-4'>{{excerpt}}</p>
@@ -15,7 +15,7 @@
         <div class='flex items-center space-x-4 pt-4 border-t border-slate-100 dark:border-slate-800 mt-4'>
           <span class='text-xs font-bold uppercase tracking-wider text-slate-500'>{{#with (lookup categories 0)}}{{name}}{{else}}Noticias destacadas{{/with}}</span>
           <span class='text-xs text-slate-400'>•</span>
-          <a href='{{url}}' class='text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:text-[#8f0d00] transition-colors'>Leer ahora &rarr;</a>
+          <a href='{{url}}' class='text-xs font-bold uppercase tracking-wider text-black dark:text-white hover:text-[#b00058] transition-colors'>Leer ahora &rarr;</a>
         </div>
 
         {{#if related.[0]}}
@@ -65,7 +65,7 @@
             {{else}}
               <button class='carousel-dot w-2 h-2 rounded-full active' data-slide='0' aria-label='Ir a la diapositiva 1'></button>
             {{/if}}
-            <button class='carousel-next w-7 h-7 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-[#8f0d00] dark:hover:text-[#ff2e1a] transition-colors' aria-label='Siguiente diapositiva'>
+            <button class='carousel-next w-7 h-7 flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-[#b00058] dark:hover:text-[#ff3c9d] transition-colors' aria-label='Siguiente diapositiva'>
               <svg width='14' height='14' viewBox='0 0 15 27' fill='none'>
                 <path d='M1.5 1.5L13.5 13.5L1.5 25.5' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'></path>
               </svg>

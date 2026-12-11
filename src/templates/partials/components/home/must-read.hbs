@@ -2,7 +2,7 @@
   <div class='col-span-12 lg:col-span-12 xl:col-span-9 pt-6 lg:pt-8 space-y-12'>
     <div class='grid grid-cols-2 gap-6'>
       <div class='col-span-2'>
-        <div class='flex items-center gap-2 mb-6 border-l-4 border-[#b21100] pl-4'>
+        <div class='flex items-center gap-2 mb-6 border-l-4 border-[#ed0076] pl-4'>
           <h2 class='text-2xl font-bold tracking-tight font-encode'>Imprescindibles</h2>
         </div>
         {{#with homepageSlots.mustRead.lead}}
@@ -11,11 +11,11 @@
               <img src='{{featuredImage.url}}' alt='{{featuredImage.alt}}' class='w-full h-full object-cover transition-transform duration-500 hover:scale-105'{{#if featuredImage.variants}} srcset='{{#each featuredImage.variants}}{{url}} {{width}}w{{#unless @last}}, {{/unless}}{{/each}}{{#if featuredImage.width}}, {{featuredImage.url}} {{featuredImage.width}}w{{/if}}' sizes='(min-width: 768px) 50vw, 100vw'{{/if}}{{#if featuredImage.width}}{{#if featuredImage.height}} width='{{featuredImage.width}}' height='{{featuredImage.height}}'{{/if}}{{/if}} loading='lazy' />
             </a>
             <div class='space-y-3'>
-              <div class='flex items-center text-xs font-bold uppercase tracking-wider text-[#8f0d00]'>
+              <div class='flex items-center text-xs font-bold uppercase tracking-wider text-[#b00058]'>
                 <span>{{#with (lookup categories 0)}}{{name}}{{/with}}</span>
               </div>
               <h3 class='headline text-3xl font-bold font-encode leading-tight'>
-                <a href='{{url}}' class='hover:underline decoration-[#b21100]'>{{title}}</a>
+                <a href='{{url}}' class='hover:underline decoration-[#ed0076]'>{{title}}</a>
               </h3>
               <p class='text-slate-600 dark:text-slate-400 font-sans leading-relaxed line-clamp-3 text-xl'>{{excerpt}}</p>
               <span class='text-s text-slate-500 dark:text-slate-400 block font-sans'>{{formatDate updatedAt}}</span>
@@ -31,7 +31,7 @@
               <img src='{{featuredImage.url}}' alt='{{featuredImage.alt}}' class='w-full h-full object-cover transition-transform duration-500 group-hover:scale-105'{{#if featuredImage.variants}} srcset='{{#each featuredImage.variants}}{{url}} {{width}}w{{#unless @last}}, {{/unless}}{{/each}}{{#if featuredImage.width}}, {{featuredImage.url}} {{featuredImage.width}}w{{/if}}' sizes='(min-width: 768px) 25vw, 50vw'{{/if}}{{#if featuredImage.width}}{{#if featuredImage.height}} width='{{featuredImage.width}}' height='{{featuredImage.height}}'{{/if}}{{/if}} loading='lazy' />
             </a>
             <div class='space-y-2'>
-              <span class='text-xs font-bold text-[#8f0d00] uppercase tracking-wider'>{{#with (lookup categories 0)}}{{name}}{{/with}}</span>
+              <span class='text-xs font-bold text-[#b00058] uppercase tracking-wider'>{{#with (lookup categories 0)}}{{name}}{{/with}}</span>
               <h3 class='text-2xl font-bold font-encode leading-tight group-hover:underline'>
                 <a href='{{url}}'>{{title}}</a>
               </h3>

@@ -19,7 +19,7 @@
         --surface: rgba(0, 0, 0, 0.70);
         --text: #ffffff;
         --muted: #9ca3af;
-        --accent: #b21100;
+        --accent: #ed0076;
         --radius: 0;
       }
       * { box-sizing: border-box; }
@@ -51,10 +51,10 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 8px 24px rgba(178, 17, 0, 0.5);
+        box-shadow: 0 8px 24px rgba(237, 0, 118, 0.45);
         margin-bottom: 24px;
       }
-      .logo-icon { width: 32px; height: 32px; }
+      .logo-icon { width: 46px; height: 46px; object-fit: contain; }
       h1 {
         font-family: 'Barlow Condensed', sans-serif;
         margin: 0 0 8px;
@@ -188,7 +188,7 @@
     <main class='wrap'>
       <div class='header-area'>
         <div class='logo-box' aria-label='ModoItaliano'>
-          <svg class='logo-icon' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M10.268 21a2 2 0 0 0 3.464 0'></path><path d='M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326'></path><path d='M4 2C2.8 3.7 2 5.7 2 8'></path><path d='M22 8a10 10 0 0 0-2-6'></path></svg>
+          <img class='logo-icon' src='{{coalesce logoAssetUrl "https://cdn.modoitaliano.fm/assets/mi.svg"}}' alt='' aria-hidden='true' />
         </div>
         <h1>{{title}}</h1>
         {{#if excerpt}}<p class='sub'>{{excerpt}}</p>{{/if}}
@@ -196,7 +196,7 @@
       
       <section class='grid'>
         {{#each articles}}
-          <a class='card' href='{{url}}' aria-label='Leer artículo: {{title}}'>
+          <a class='card' href='{{url}}' aria-label="Leggi l'articolo: {{title}}">
             {{#if featuredImage.url}}
               <div class='card-bg'>
                 {{#if featuredImage.alt}}<img src='{{featuredImage.url}}' alt='{{featuredImage.alt}}'{{#if featuredImage.variants}} srcset='{{#each featuredImage.variants}}{{url}} {{width}}w{{#unless @last}}, {{/unless}}{{/each}}{{#if featuredImage.width}}, {{featuredImage.url}} {{featuredImage.width}}w{{/if}}' sizes='(min-width: 640px) 33vw, 100vw'{{/if}}{{#if featuredImage.width}}{{#if featuredImage.height}} width='{{featuredImage.width}}' height='{{featuredImage.height}}'{{/if}}{{/if}} loading='lazy' />{{else}}<img src='{{featuredImage.url}}' alt='{{title}}'{{#if featuredImage.variants}} srcset='{{#each featuredImage.variants}}{{url}} {{width}}w{{#unless @last}}, {{/unless}}{{/each}}{{#if featuredImage.width}}, {{featuredImage.url}} {{featuredImage.width}}w{{/if}}' sizes='(min-width: 640px) 33vw, 100vw'{{/if}}{{#if featuredImage.width}}{{#if featuredImage.height}} width='{{featuredImage.width}}' height='{{featuredImage.height}}'{{/if}}{{/if}} loading='lazy' />{{/if}}
@@ -210,7 +210,7 @@
                 </div>
               {{else}}
                 <div class='card-header'>
-                  <span class='category-label'>ÚLTIMAS</span>
+                  <span class='category-label'>ULTIME</span>
                 </div>
               {{/if}}
               <div class='card-main'>
@@ -222,7 +222,7 @@
         {{/each}}
       </section>
       
-      <div class='footer'>Updated {{formatDate updatedAt}}</div>
+      <div class='footer'>Aggiornato {{formatDate updatedAt}}</div>
     </main>
   </body>
 </html>

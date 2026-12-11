@@ -7,13 +7,13 @@
     {{/if}}
 
     <div class='mb-3 lg:hidden'>
-      <span class='text-xs font-bold text-[#8f0d00] uppercase tracking-wider'>{{#with (lookup categories 0)}}{{name}}{{/with}}</span>
+      <span class='text-xs font-bold text-[#b00058] uppercase tracking-wider'>{{#with (lookup categories 0)}}{{name}}{{/with}}</span>
     </div>
 
     <h1 class='text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4 leading-tight font-encode'>{{title}}</h1>
     <p class='text-slate-600 dark:text-slate-400 text-xl mb-3 font-sans leading-relaxed'>{{excerpt}}</p>
     <div class='space-y-1 font-sans' data-article-metadata>
-      <p class='text-sm font-semibold text-[#8f0d00] dark:text-[#ff2e1a]' data-article-byline>{{#each authors}}{{#unless @first}}, {{/unless}}{{name}}{{/each}}</p>
+      <p class='text-sm font-semibold text-[#b00058] dark:text-[#ff3c9d]' data-article-byline>{{#each authors}}{{#unless @first}}, {{/unless}}{{name}}{{/each}}</p>
       <p class='text-sm text-slate-500 dark:text-slate-400'><span class='article-time' data-timestamp='{{publishedAt}}'>{{formatDate publishedAt}}</span></p>
     </div>
 
@@ -66,7 +66,7 @@
   </div>
 
   <div class='hidden lg:flex col-span-1 items-start justify-center'>
-    <span class='text-4xl font-bold text-[#8f0d00] dark:text-[#ff2e1a] text-right md:[writing-mode:vertical-rl] md:[transform:rotate(180deg)]'>{{#with (lookup categories 0)}}{{name}}{{/with}}</span>
+    <span class='text-4xl font-bold text-[#b00058] dark:text-[#ff3c9d] text-right md:[writing-mode:vertical-rl] md:[transform:rotate(180deg)]'>{{#with (lookup categories 0)}}{{name}}{{/with}}</span>
   </div>
 
   <div class='col-span-12 lg:col-span-7 prose dark:prose-invert max-w-none'>

@@ -1,7 +1,7 @@
 <main class='flex-1 container mx-auto px-4 py-16'>
   <div class='max-w-2xl mx-auto text-center'>
     <div class='mb-8'>
-      <h1 class='text-9xl font-bold text-[#8f0d00] dark:text-[#ff2e1a]' aria-label='{{title}}'>404</h1>
+      <h1 class='text-9xl font-bold text-[#b00058] dark:text-[#ff3c9d]' aria-label='{{title}}'>404</h1>
     </div>
 
     <h2 class='text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4'>{{title}}</h2>
@@ -10,7 +10,7 @@
       {{excerpt}}
     </p>
 
-    <a href='{{#if (eq language "es")}}/{{else}}/{{language}}{{/if}}' class='inline-flex items-center gap-2 bg-[#b21100] hover:bg-[#8a0d00] dark:bg-[#ff2e1a] dark:hover:bg-[#cc2515] text-white font-bold py-3 px-6 rounded transition-colors'>
+    <a href='{{#if (eq language "es")}}/{{else}}/{{language}}{{/if}}' class='inline-flex items-center gap-2 bg-[#ed0076] hover:bg-[#8a0d00] dark:bg-[#ff3c9d] dark:hover:bg-[#cc2515] text-white font-bold py-3 px-6 rounded transition-colors'>
       <span>{{homeLinkLabel}}</span>
     </a>
 
@@ -19,7 +19,7 @@
       <div class='flex flex-wrap justify-center gap-4'>
         {{#if navigation.categories}}
           {{#each navigation.categories}}
-            <a href='/{{slug}}' class='text-[#8f0d00] dark:text-[#ff2e1a] hover:underline font-semibold'>{{name}}</a>
+            <a href='/{{slug}}' class='text-[#b00058] dark:text-[#ff3c9d] hover:underline font-semibold'>{{name}}</a>
           {{/each}}
         {{/if}}
       </div>
