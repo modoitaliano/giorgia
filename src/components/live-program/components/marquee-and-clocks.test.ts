@@ -147,7 +147,7 @@ describe('MarqueeCurtain', () => {
   it('announces the brand and completes once after five seconds', () => {
     const onComplete = vi.fn();
     const { container } = render(h(MarqueeCurtain, { onComplete }));
-    expect(container.textContent).toBe('This is fifthbell.');
+    expect(container.textContent).toBe('Questo è ModoItaliano.');
     expect(container.querySelectorAll('svg')).toHaveLength(2);
 
     act(() => {

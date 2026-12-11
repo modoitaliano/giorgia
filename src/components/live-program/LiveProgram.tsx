@@ -1,5 +1,5 @@
+import { GiorgiaSignalPlate } from './tv/giorgiaBroadcast.js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BellRing } from 'lucide-react';
 import { useSSE } from './hooks/useSSE.js';
 
 import { MODOITALIANO_ASSETS } from './assets.js';
@@ -1068,9 +1068,7 @@ export default function LiveProgram({ programId = 'main', embedded = false, scen
             </div>
           )}
           {showBellIcon && (
-            <div className='bg-[#b21100] text-white p-6 shadow-2xl'>
-              <BellRing size={64} strokeWidth={2} />
-            </div>
+            <GiorgiaSignalPlate markWidth={150} padding={22} />
           )}
         </div>
       )}

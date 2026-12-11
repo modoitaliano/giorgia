@@ -1,3 +1,4 @@
+import { GIORGIA } from '../../tv/giorgiaBroadcast.js';
 import { useMemo, useRef, useState, useEffect, useCallback } from 'react';
 import { FastAverageColor } from 'fast-average-color';
 import qrcode from 'qrcode-generator';
@@ -88,7 +89,7 @@ interface LiveEventSlideProps {
 }
 
 export function LiveEventSlide({ event, progress, language }: LiveEventSlideProps) {
-  const [dominantColor, setDominantColor] = useState('#b21100');
+  const [dominantColor, setDominantColor] = useState<string>(GIORGIA.navy);
   const qrCodeUrl = useMemo(() => buildQrCodeUrl(event.liveUrl || event.url), [event.liveUrl, event.url]);
 
   const handleImageLoad = useCallback((e: React.SyntheticEvent<HTMLImageElement>) => {
@@ -96,7 +97,7 @@ export function LiveEventSlide({ event, progress, language }: LiveEventSlideProp
       const color = fac.getColor(e.currentTarget);
       setDominantColor(color.hex);
     } catch {
-      setDominantColor('#b21100');
+      setDominantColor(GIORGIA.navy);
     }
   }, []);
 
@@ -113,7 +114,7 @@ export function LiveEventSlide({ event, progress, language }: LiveEventSlideProp
           <div className='animate-slide-up flex flex-col items-start'>
             <span className="inline-flex items-center px-4 py-1.5 bg-[#cc0000] text-white text-xl font-bold tracking-[0.08em] uppercase font-['Barlow_Condensed'] mb-4">EN VIVO</span>
             <span className="text-white/80 text-2xl font-semibold uppercase tracking-wider mb-2 font-['Barlow_Condensed']">{event.category}</span>
-            <div className='w-16 h-1.5 bg-[#b21100] mb-6' />
+            <div className='w-16 h-1.5 bg-[#ed0076] mb-6' />
             <h1 className="text-4xl font-bold leading-tight mb-4 tracking-tight line-clamp-5 font-['Barlow_Condensed'] [text-wrap:balance] text-white">{event.title}</h1>
             {event.excerpt && (
               <p className="text-2xl font-light leading-relaxed opacity-80 line-clamp-3 font-['Barlow'] text-white">{event.excerpt}</p>
@@ -123,7 +124,7 @@ export function LiveEventSlide({ event, progress, language }: LiveEventSlideProp
 
         <div className='col-span-7 relative h-full flex flex-col justify-center p-16 pl-12'>
           <div className='flex items-start gap-4 mb-8'>
-            <div className='bg-[#b21100] text-white px-4 py-2 shadow-lg'>
+            <div className='bg-[#ed0076] text-white px-4 py-2 shadow-lg'>
               <SecondBellIcon size={32} />
             </div>
             <h2 className="text-white/60 text-2xl font-semibold uppercase tracking-[0.12em] font-['Barlow_Condensed']">ACTUALIZACIONES EN VIVO</h2>

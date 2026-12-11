@@ -163,7 +163,7 @@ describe('loading and layout', () => {
     vi.stubGlobal('fetch', vi.fn(() => new Promise(() => {})));
     const { container } = render(h(LiveProgram, { sceneMetadata: {} }));
     await flush();
-    expect(container.textContent).toContain('This is fifthbell.');
+    expect(container.textContent).toContain('Questo è ModoItaliano.');
     expect(container.firstElementChild!.className).toContain('min-h-screen');
     expect(stage(container).style.width).toBe('1920px');
     expect(document.querySelector('audio')).toBeNull();
@@ -391,7 +391,7 @@ describe('scene configuration', () => {
   it('shows the bell icon even when the clocks are hidden', async () => {
     const { container } = await mount({ sceneMetadata: { 'modoitaliano-corner': { showWorldClocks: false } } });
     expect(container.querySelector('.pt-1\\.5')).toBeNull();
-    expect(container.querySelector('.bg-\\[\\#b21100\\].p-6 svg')).not.toBeNull();
+    expect(container.querySelector('.giorgia-signal-plate svg')).not.toBeNull();
   });
 
   it('applies world clock options from the corner and clock layers', async () => {
@@ -504,11 +504,11 @@ describe('marquee', () => {
     const track = screen.getByText('First story').closest('div[style*="marqueeFlow"]') as HTMLElement;
     fireEvent.animationIteration(track);
     await flush();
-    expect(screen.getByText('This is fifth', { exact: false })).toBeTruthy();
+    expect(screen.getByText('Questo è Modo', { exact: false })).toBeTruthy();
     expect(screen.queryByText('First story')).toBeNull();
 
     await advance(5000);
-    expect(screen.queryByText('This is fifth', { exact: false })).toBeNull();
+    expect(screen.queryByText('Questo è Modo', { exact: false })).toBeNull();
     expect(screen.getByText('First story')).toBeTruthy();
     expect(screen.getByText('Second story')).toBeTruthy();
   });
@@ -518,7 +518,7 @@ describe('marquee', () => {
     const track = screen.getByText('First story').closest('div[style*="marqueeFlow"]') as HTMLElement;
     fireEvent.animationIteration(track);
     await flush();
-    expect(screen.queryByText('This is fifth', { exact: false })).toBeNull();
+    expect(screen.queryByText('Questo è Modo', { exact: false })).toBeNull();
     expect(screen.getByText('First story')).toBeTruthy();
   });
 
@@ -528,7 +528,7 @@ describe('marquee', () => {
     const track = screen.getByText('First story').closest('div[style*="marqueeFlow"]') as HTMLElement;
     fireEvent.animationIteration(track);
     await flush();
-    expect(screen.queryByText('This is fifth', { exact: false })).toBeNull();
+    expect(screen.queryByText('Questo è Modo', { exact: false })).toBeNull();
   });
 });
 
@@ -546,7 +546,7 @@ describe('a failing events request', () => {
     const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
     routes['/events'] = undefined;
     const { container } = await mount({ sceneMetadata: marqueeScene() });
-    expect(container.textContent).not.toContain('This is fifthbell.');
+    expect(container.textContent).not.toContain('Questo è ModoItaliano.');
     expect(headings()).toEqual(['Headline A']);
     expect(loggedEventFailures(errors)).toBeGreaterThan(0);
   });
@@ -588,13 +588,13 @@ describe('a failing events request', () => {
     vi.spyOn(console, 'warn').mockImplementation(() => {});
     for (const key of Object.keys(routes)) if (key !== '/state') routes[key] = undefined;
     const { container } = await mount({ sceneMetadata: content({ ...FAST }) });
-    expect(container.textContent).not.toContain('This is fifthbell.');
+    expect(container.textContent).not.toContain('Questo è ModoItaliano.');
     expect(headings()).toEqual([]);
   });
 });
 
 describe('callsign take', () => {
-  const callsign = () => document.body.textContent?.includes('This is fifthbell.');
+  const callsign = () => document.body.textContent?.includes('Questo è ModoItaliano.');
 
   it('interrupts the playlist at the top of the hour and resumes it afterwards', async () => {
     vi.setSystemTime(at('12:59:40'));

@@ -1,4 +1,4 @@
-import { BellRing } from 'lucide-react';
+import { GIORGIA, GiorgiaMark } from '../tv/giorgiaBroadcast.js';
 import { useEffect } from 'react';
 
 interface MarqueeCurtainProps {
@@ -22,7 +22,8 @@ export function MarqueeCurtain({ onComplete }: MarqueeCurtainProps) {
         left: 0,
         right: 0,
         height: '50px',
-        backgroundColor: '#b21100',
+        backgroundColor: GIORGIA.navy,
+        borderTop: `4px solid ${GIORGIA.signal}`,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -31,18 +32,18 @@ export function MarqueeCurtain({ onComplete }: MarqueeCurtainProps) {
         animation: 'fadeIn 0.3s ease-in-out'
       }}
     >
-      <BellRing size={24} strokeWidth={2} color='#ffffff' />
+      <GiorgiaMark width={64} keySafe />
       <span
         style={{
           color: '#ffffff',
           fontSize: '1.5rem',
           fontWeight: '600',
-          fontFamily: 'Barlow, sans-serif'
+          fontFamily: GIORGIA.text
         }}
       >
-        This is fifth<span style={{ fontWeight: '700' }}>bell</span>.
+        Questo è Modo<span style={{ fontWeight: '700' }}>Italiano</span>.
       </span>
-      <BellRing size={24} strokeWidth={2} color='#ffffff' />
+      <GiorgiaMark width={64} keySafe />
     </div>
   );
 }

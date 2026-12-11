@@ -1,5 +1,5 @@
+import { GiorgiaMark } from './giorgiaBroadcast.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BellRing } from 'lucide-react';
 import type { GlobalTimeOverride } from './broadcastTime.js';
 import { getOverrideClockParts } from './broadcastTime.js';
 import { normalizeProgramSongSequence, resolveProgramSongLeaf, type ProgramSongSequence } from './programSequence.js';
@@ -701,7 +701,7 @@ export const ModoItalianoClock: React.FC<ModoItalianoClockProps> = ({
                 justifyContent: 'center'
               }}
             >
-              <BellRing size={42} strokeWidth={2} />
+              <GiorgiaMark width={64} keySafe />
             </div>
           )}
         </div>

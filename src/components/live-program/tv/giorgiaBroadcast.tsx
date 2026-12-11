@@ -94,6 +94,28 @@ export function GiorgiaMark({ width = 172, keySafe = false }: { width?: number; 
 }
 
 /**
+ * Giorgia's station ident, where the fifthbell look had its red bell plate: the white mark on the
+ * key-safe navy plate, with the magenta signal rule down its left edge.
+ */
+export function GiorgiaSignalPlate({ markWidth = 120, padding = 18 }: { markWidth?: number; padding?: number }) {
+  return (
+    <div
+      className='giorgia-signal-plate'
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        background: GIORGIA.plate,
+        borderLeft: `${Math.max(4, Math.round(markWidth / 16))}px solid ${GIORGIA.signal}`,
+        padding: `${padding}px ${padding * 1.4}px`,
+        boxShadow: '0 18px 48px rgba(0,0,0,0.45)'
+      }}
+    >
+      <GiorgiaMark width={markWidth} keySafe />
+    </div>
+  );
+}
+
+/**
  * The cover box for a song without a cover image: a navy square from the look's own tokens, with the
  * magenta signal rule along its foot. Key-safe it is a solid plate, with no gradient that could key as
  * a soft edge.

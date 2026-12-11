@@ -113,7 +113,7 @@ const stage = (container: HTMLElement) => container.querySelector('.relative.bg-
 const tvBox = (container: HTMLElement) => Array.from(stage(container).children).find((node) => node.matches('.absolute.inset-0') && !node.matches('.bg-black')) as HTMLElement | undefined;
 const corner = (container: HTMLElement) => ({
   clocks: container.querySelector('.absolute.top-16.right-24 .pt-1\\.5') !== null,
-  bell: container.querySelector('.absolute.top-16.right-24 .bg-\\[\\#b21100\\] svg') !== null,
+  bell: container.querySelector('.absolute.top-16.right-24 .giorgia-signal-plate svg') !== null,
 });
 const header = (container: HTMLElement) => container.querySelector('.modoitaliano-giorgia-clock-header') as HTMLElement | null;
 const row = (container: HTMLElement) => container.querySelector('[data-program-row="giorgia"]') as HTMLElement | null;

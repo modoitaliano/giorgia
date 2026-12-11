@@ -1,4 +1,4 @@
-import { BellRing } from 'lucide-react';
+import { GIORGIA, GiorgiaSignalPlate } from '../../tv/giorgiaBroadcast.js';
 import { useEffect, useState } from 'react';
 import { FastAverageColor } from 'fast-average-color';
 import { MODOITALIANO_ASSETS } from '../../assets.js';
@@ -12,7 +12,7 @@ const fac = new FastAverageColor();
 
 export function CallsignSlide({ currentTime: initialTime }: CallsignSlideProps) {
   const [displayTime, setDisplayTime] = useState(initialTime);
-  const [dominantColor, setDominantColor] = useState('#b21100');
+  const [dominantColor, setDominantColor] = useState<string>(GIORGIA.navy);
   const [fullOpacity, setFullOpacity] = useState(1);
   const [smallOpacity, setSmallOpacity] = useState(0);
   const [centerOpacity, setCenterOpacity] = useState(0);
@@ -53,7 +53,7 @@ export function CallsignSlide({ currentTime: initialTime }: CallsignSlideProps) 
       setDominantColor(color.hex);
     } catch (error) {
       console.error('Error getting average color', error);
-      setDominantColor('#b21100');
+      setDominantColor(GIORGIA.navy);
     }
   };
 
@@ -78,13 +78,13 @@ export function CallsignSlide({ currentTime: initialTime }: CallsignSlideProps) 
       <div className='absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(255,255,255,0.1),transparent_60%)]' />
 
       <div className='relative z-10 h-full flex flex-col items-center justify-center'>
-        <div className='bg-[#b21100] text-white p-12 shadow-2xl mb-16 animate-scale-in' style={{ opacity: fullOpacity, transition: 'opacity 0.5s' }}>
-          <BellRing size={256} strokeWidth={2} />
+        <div className='mb-16 animate-scale-in' style={{ opacity: fullOpacity, transition: 'opacity 0.5s' }}>
+          <GiorgiaSignalPlate markWidth={520} padding={56} />
         </div>
 
         <div className='absolute top-4 left-4' style={{ opacity: smallOpacity, transition: 'opacity 0.5s' }}>
-          <div className='bg-[#b21100] text-white p-6 shadow-lg scale-50'>
-            <BellRing size={128} strokeWidth={2} />
+          <div className='scale-50 origin-top-left'>
+            <GiorgiaSignalPlate markWidth={260} padding={28} />
           </div>
         </div>
 
@@ -97,7 +97,7 @@ export function CallsignSlide({ currentTime: initialTime }: CallsignSlideProps) 
           {formatNyTime(displayTime)}
         </div>
         <div className='text-white text-3xl opacity-75 mt-4 animate-fade-in-delay' style={{ opacity: showTime ? 1 : 0, transition: 'opacity 0.5s' }}>
-          This is fifth<span className='font-bold'>bell</span>.
+          Questo è Modo<span className='font-bold'>Italiano</span>.
         </div>
       </div>
     </div>

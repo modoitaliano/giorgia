@@ -1,3 +1,4 @@
+import { GIORGIA } from '../../tv/giorgiaBroadcast.js';
 import { useMemo, useState } from 'react';
 import { FastAverageColor } from 'fast-average-color';
 import qrcode from 'qrcode-generator';
@@ -35,7 +36,7 @@ function buildQrCodeUrl(value: string): string {
 }
 
 export function ArticleSlide({ newsItem, progress }: ArticleSlideProps) {
-  const [dominantColor, setDominantColor] = useState('#b21100');
+  const [dominantColor, setDominantColor] = useState<string>(GIORGIA.navy);
   const imageUrl = newsItem.imageUrl || 'https://picsum.photos/seed/fallback/1920/1080';
   const qrCodeUrl = useMemo(() => buildQrCodeUrl(newsItem.url), [newsItem.url]);
 
@@ -72,7 +73,7 @@ export function ArticleSlide({ newsItem, progress }: ArticleSlideProps) {
                 {newsItem.category}
               </span>
             )}
-            <div className='w-16 h-1.5 bg-[#b21100] mb-8' />
+            <div className='w-16 h-1.5 bg-[#ed0076] mb-8' />
             <h1 className="text-5xl font-bold leading-tight mb-8 tracking-tight line-clamp-6 font-['Barlow_Condensed'] [text-wrap:balance]">{newsItem.headline}</h1>
             <p className="text-4xl font-light leading-relaxed opacity-90 line-clamp-6 font-['Barlow']">{newsItem.summary}</p>
           </div>

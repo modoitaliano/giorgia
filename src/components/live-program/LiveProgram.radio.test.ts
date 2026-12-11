@@ -199,7 +199,7 @@ describe('LiveProgram radio scenes', () => {
 describe('LiveProgram corner on radio scenes', () => {
   const corner = (container: HTMLElement) => ({
     clocks: container.querySelector('.absolute.top-16.right-24 .pt-1\\.5') !== null,
-    bell: container.querySelector('.absolute.top-16.right-24 .bg-\\[\\#b21100\\] svg') !== null,
+    bell: container.querySelector('.absolute.top-16.right-24 .giorgia-signal-plate svg') !== null,
   });
 
   it.each([

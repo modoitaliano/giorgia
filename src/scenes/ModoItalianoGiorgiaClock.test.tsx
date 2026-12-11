@@ -82,7 +82,7 @@ it('shuffles the cities, and shuffles again after each tour', () => {
 it('stays on the first city when the clocks are off', () => {
   const view = render(<ModoItalianoGiorgiaClock audioBus={source} programId='p' showWorldClocks={false} showBellIcon rotationIntervalMs={500} />);
   step(2000);
-  expect(view.container.querySelector('.modoitaliano-giorgia-clock-header svg.lucide-bell-ring')).not.toBeNull();
+  expect(view.container.querySelector('.modoitaliano-giorgia-clock-header .giorgia-signal-rule')).not.toBeNull();
 });
 
 it('runs the operator time override', () => {

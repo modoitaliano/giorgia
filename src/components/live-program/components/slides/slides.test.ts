@@ -83,7 +83,7 @@ describe('ArticleSlide', () => {
     getColor.mockReturnValue({ hex: '#123456' });
     const { container } = render(h(ArticleSlide, { newsItem: item, progress: 0 }));
     const overlay = container.querySelector('.mix-blend-multiply') as HTMLElement;
-    expect(overlay.style.background).toContain('#b21100');
+    expect(overlay.style.background).toContain('#0a1234');
     fireEvent.load(container.querySelector('img') as HTMLImageElement);
     expect(getColor).toHaveBeenCalledOnce();
     expect(overlay.style.background).toContain('#123456');
@@ -97,7 +97,7 @@ describe('ArticleSlide', () => {
     const { container } = render(h(ArticleSlide, { newsItem: item, progress: 0 }));
     fireEvent.load(container.querySelector('img') as HTMLImageElement);
     expect(error).toHaveBeenCalledWith('Error getting average color', expect.any(Error));
-    expect((container.querySelector('.mix-blend-multiply') as HTMLElement).style.background).toContain('#b21100');
+    expect((container.querySelector('.mix-blend-multiply') as HTMLElement).style.background).toContain('#0a1234');
   });
 });
 
@@ -110,7 +110,7 @@ describe('CallsignSlide', () => {
     const { container } = render(h(CallsignSlide, props));
     expect(timeNode(container).style.opacity).toBe('0');
     expect(timeNode(container).textContent).toBe('11:30:45');
-    expect(container.textContent).toContain('This is fifthbell.');
+    expect(container.textContent).toContain('Questo è ModoItaliano.');
 
     act(() => {
       vi.advanceTimersByTime(2000);
@@ -170,7 +170,7 @@ describe('CallsignSlide', () => {
     });
     fireEvent.load(image);
     expect(error).toHaveBeenCalledOnce();
-    expect(overlay.style.background).toContain('#b21100');
+    expect(overlay.style.background).toContain('#0a1234');
   });
 });
 
@@ -282,6 +282,6 @@ describe('LiveEventSlide', () => {
       throw new Error('tainted canvas');
     });
     fireEvent.load(image);
-    expect(overlay.style.background).toContain('#b21100');
+    expect(overlay.style.background).toContain('#0a1234');
   });
 });

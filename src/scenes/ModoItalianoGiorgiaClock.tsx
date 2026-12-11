@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BellRing } from 'lucide-react';
 import { GIORGIA, GiorgiaGrade, GiorgiaMark, GiorgiaRule, fitGiorgiaText, giorgiaLabelStyle, useElementHeight } from './giorgiaBroadcast.js';
 import type { GlobalTimeOverride } from './broadcastTime.js';
 import { getOverrideClockParts } from './broadcastTime.js';
@@ -265,7 +264,7 @@ export const ModoItalianoGiorgiaClock: React.FC<ModoItalianoGiorgiaClockProps> =
             {timeText} {city.city.toUpperCase()}
           </span>
         ) : null}
-        {showBellIcon ? <BellRing size={34} strokeWidth={2.4} color='#ffffff' /> : null}
+        {showBellIcon ? <span className='giorgia-signal-rule' style={{ display: 'block', width: `${GIORGIA.ruleWidth}px`, height: '34px', background: GIORGIA.signal }} /> : null}
       </div>
     );
 

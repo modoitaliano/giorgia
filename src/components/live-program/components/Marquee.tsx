@@ -1,4 +1,4 @@
-import { BellRing } from 'lucide-react';
+import { GIORGIA, GiorgiaMark } from '../tv/giorgiaBroadcast.js';
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import type { Event } from '../events.js';
 
@@ -38,7 +38,7 @@ export function Marquee({
   minDurationSeconds = 10,
   heightPx = 72,
   backgroundColor = 'rgba(0, 0, 0, 0.6)',
-  borderColor = '#b21100'
+  borderColor = GIORGIA.signal
 }: MarqueeProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [animationDuration, setAnimationDuration] = useState('20s');
@@ -132,12 +132,12 @@ export function Marquee({
             >
               <div
                 style={{
-                  backgroundColor: '#b21100',
-                  padding: '0.5rem',
-                  borderRadius: '0.25rem'
+                  backgroundColor: GIORGIA.plate,
+                  borderLeft: `3px solid ${GIORGIA.signal}`,
+                  padding: '0.5rem 0.75rem'
                 }}
               >
-                <BellRing size={24} strokeWidth={2} color='#ffffff' />
+                <GiorgiaMark width={64} keySafe />
               </div>
             </div>
           </div>
