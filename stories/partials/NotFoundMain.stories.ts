@@ -2,6 +2,9 @@ import type { Meta, StoryObj } from '@storybook/html';
 import Handlebars from 'handlebars';
 import notFoundMainHbs from '../../src/templates/partials/components/not-found/main.hbs?raw';
 import { homepageFixture } from '../fixtures/homepage.fixture';
+import { registerCommonHelpers } from './handlebars-helpers';
+
+registerCommonHelpers();
 
 const template = Handlebars.compile(notFoundMainHbs);
 

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/html';
-import { outletConfig, version } from '../../src/renderer';
+import { outletConfig } from '../../src/outlet-config';
+import { version } from '../../src/version';
 
 const meta = {
   title: 'Partials/Outlet Config',

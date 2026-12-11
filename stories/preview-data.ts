@@ -3,6 +3,7 @@ import { distributeHomepageArticles } from '../src/homepage-distributor';
 import { homepageFixture } from './fixtures/homepage.fixture';
 import { liveStoryFixture } from './fixtures/live-story.fixture';
 import { categoryFixture } from './fixtures/category.fixture';
+import { articleFixture } from './fixtures/article.fixture';
 
 const HOMEPAGE_JSON_URL = 'https://cdn.modoitaliano.fm/content/homepage-current-en.json';
 const EVENTS_JSON_URL = 'https://cdn.modoitaliano.fm/content/events-current-en.json';
@@ -71,14 +72,8 @@ function normalizeCategorySlug(input: string): string {
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, {
-    cache: 'no-store',
-    headers: {
-      Accept: 'application/json',
-      'Cache-Control': 'no-cache',
-      Pragma: 'no-cache'
-    }
-  });
+  // A plain GET: custom headers would force a CORS preflight, which the CDN refuses.
+  const response = await fetch(url, { cache: 'no-store' });
 
   if (!response.ok) {
     throw new Error(`Request failed for ${url}: ${response.status} ${response.statusText}`);
@@ -999,9 +994,9 @@ function buildLiveStoryDocumentFromEvent(eventDoc: EventsPreviewDoc, payload: Ho
 }
 
 export async function loadBreakingNewsPreviewData(): Promise<BreakingNewsStoryData> {
-  const payload = await getHomepagePayload();
+  const payload = await getHomepagePayload().catch(() => null);
   const homepageBreakingNews = normalizeBreakingNewsData(payload);
-  const eventsPayload = await getEventsPayload();
+  const eventsPayload = await getEventsPayload().catch(() => null);
   const mostRecentEvent = getMostRecentEventDoc(eventsPayload);
 
   if (!mostRecentEvent) {
@@ -1016,7 +1011,7 @@ export async function loadBreakingNewsPreviewData(): Promise<BreakingNewsStoryDa
   };
 }
 
-export async function loadHomepagePreviewData(): Promise<CanonicalArticle> {
+async function fetchHomepagePreviewData(): Promise<CanonicalArticle> {
   const payload = await getHomepagePayload();
   if (buildHomepageArticles(payload).length === 0) {
     throw new Error('Current homepage feed contains no articles');
@@ -1025,7 +1020,7 @@ export async function loadHomepagePreviewData(): Promise<CanonicalArticle> {
   return buildHomepagePreviewDocument(payload, breakingNews);
 }
 
-export async function loadCategoryPreviewData(categorySlug = DEFAULT_CURRENT_CATEGORY_SLUG): Promise<CanonicalArticle> {
+async function fetchCategoryPreviewData(categorySlug = DEFAULT_CURRENT_CATEGORY_SLUG): Promise<CanonicalArticle> {
   const payload = await getCategoryPayload(categorySlug);
   if (!payload) {
     throw new Error(`Current category feed is unavailable: ${categorySlug}`);
@@ -1037,7 +1032,7 @@ export async function loadCategoryPreviewData(categorySlug = DEFAULT_CURRENT_CAT
   return buildCategoryPreviewDocument(categorySlug, payload);
 }
 
-export async function loadArticlePreviewData(categorySlug = DEFAULT_CURRENT_CATEGORY_SLUG): Promise<CanonicalArticle> {
+async function fetchArticlePreviewData(categorySlug = DEFAULT_CURRENT_CATEGORY_SLUG): Promise<CanonicalArticle> {
   const payload = await getCategoryPayload(categorySlug);
   const articleSummary =
     payload?.articles && Array.isArray(payload.articles) && payload.articles[0] && typeof payload.articles[0] === 'object'
@@ -1060,7 +1055,7 @@ export async function loadArticlePreviewData(categorySlug = DEFAULT_CURRENT_CATE
   throw new Error('Current article JSON could not be loaded from its source URLs');
 }
 
-export async function loadLiveStoryPreviewData(): Promise<CanonicalArticle> {
+async function fetchLiveStoryPreviewData(): Promise<CanonicalArticle> {
   const payload = await getHomepagePayload();
   const eventsPayload = await getEventsPayload();
   const mostRecentEvent = getMostRecentEventDoc(eventsPayload);
@@ -1085,4 +1080,34 @@ export async function loadLiveStoryPreviewData(): Promise<CanonicalArticle> {
   }
 
   return buildLiveStoryDocument(payload, breakingNews);
+}
+
+/**
+ * The "Current" stories read the live CDN feeds. When a feed is unreachable
+ * (offline, CORS, a feed that does not exist yet) the story falls back to its
+ * fixture instead of showing an error page.
+ */
+async function withFixture<T>(label: string, load: () => Promise<T>, fixture: T): Promise<T> {
+  try {
+    return await load();
+  } catch (error) {
+    console.warn(`[storybook] ${label}: live feed unavailable, showing the fixture`, error);
+    return fixture;
+  }
+}
+
+export function loadHomepagePreviewData(): Promise<CanonicalArticle> {
+  return withFixture('homepage', fetchHomepagePreviewData, homepageFixture);
+}
+
+export function loadCategoryPreviewData(categorySlug = DEFAULT_CURRENT_CATEGORY_SLUG): Promise<CanonicalArticle> {
+  return withFixture(`category ${categorySlug}`, () => fetchCategoryPreviewData(categorySlug), categoryFixture);
+}
+
+export function loadArticlePreviewData(categorySlug = DEFAULT_CURRENT_CATEGORY_SLUG): Promise<CanonicalArticle> {
+  return withFixture(`article ${categorySlug}`, () => fetchArticlePreviewData(categorySlug), articleFixture);
+}
+
+export function loadLiveStoryPreviewData(): Promise<CanonicalArticle> {
+  return withFixture('live story', fetchLiveStoryPreviewData, liveStoryFixture);
 }

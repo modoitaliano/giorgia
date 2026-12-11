@@ -10,7 +10,7 @@ export const HARBOR_LIGHT_SONGS: SongCatalogItem[] = [
     id: 1,
     artist: 'Harbor Light Ensemble',
     title: 'Beacon Song',
-    coverUrl: 'https://images.unsplash.com/photo-beacon',
+    coverUrl: 'https://picsum.photos/seed/harbor-beacon/600/600',
     audioUrl: 'https://audio.test/beacon.mp3',
     enabled: true
   },
@@ -18,7 +18,7 @@ export const HARBOR_LIGHT_SONGS: SongCatalogItem[] = [
     id: 2,
     artist: 'Coastal Waves',
     title: 'Ocean Breeze',
-    coverUrl: 'https://images.unsplash.com/photo-ocean',
+    coverUrl: 'https://picsum.photos/seed/harbor-ocean/600/600',
     audioUrl: 'https://audio.test/ocean.mp3',
     enabled: true
   },
@@ -26,7 +26,7 @@ export const HARBOR_LIGHT_SONGS: SongCatalogItem[] = [
     id: 3,
     artist: 'Lighthouse Echoes',
     title: 'Foghorn Symphony',
-    coverUrl: 'https://images.unsplash.com/photo-fog',
+    coverUrl: 'https://picsum.photos/seed/harbor-fog/600/600',
     audioUrl: 'https://audio.test/fog.mp3',
     enabled: true
   },
@@ -34,7 +34,7 @@ export const HARBOR_LIGHT_SONGS: SongCatalogItem[] = [
     id: 4,
     artist: 'North Shore Trio',
     title: 'Midnight Tides',
-    coverUrl: 'https://images.unsplash.com/photo-tides',
+    coverUrl: 'https://picsum.photos/seed/harbor-tides/600/600',
     audioUrl: 'https://audio.test/tides.mp3',
     enabled: true
   }
