@@ -31,6 +31,14 @@ export const canonicalArticleSchema = {
   },
 };
 
-export type CanonicalDocument = CronkiteCanonicalDocument;
+/** Optional article-page source-partner banner (giorgia#91). Absent means no banner. */
+export type SourcePartner = {
+  label: string;
+  name: string;
+  url: string;
+  logo?: { url: string; alt: string; width?: number; height?: number };
+};
+
+export type CanonicalDocument = CronkiteCanonicalDocument & { sourcePartner?: SourcePartner };
 export type CanonicalArticle = CanonicalDocument;
 export type SelfReference = NonNullable<CanonicalDocument["articles"]>[number];

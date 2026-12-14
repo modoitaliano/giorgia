@@ -34,6 +34,7 @@ import blockSpotifyHbs from './templates/partials/blocks/spotify.hbs?raw';
 import blockPullQuoteHbs from './templates/partials/blocks/pull-quote.hbs?raw';
 
 import componentArticleMainHbs from './templates/partials/components/article-main.hbs?raw';
+import componentSourcePartnerBannerHbs from './templates/partials/components/source-partner-banner.hbs?raw';
 import componentBodyBlockHbs from './templates/partials/components/body-block.hbs?raw';
 import standaloneMainHbs from './templates/partials/components/standalone-main.hbs?raw';
 import componentBreakingNewsHbs from './templates/partials/components/breaking-news.hbs?raw';
@@ -113,6 +114,7 @@ const assets: RendererAssets = {
     'blocks/spotify': blockSpotifyHbs,
     'blocks/pull-quote': blockPullQuoteHbs,
     'components/article-main': componentArticleMainHbs,
+    'components/source-partner-banner': componentSourcePartnerBannerHbs,
     'components/body-block': componentBodyBlockHbs,
     'components/standalone-main': standaloneMainHbs,
     'components/breaking-news': componentBreakingNewsHbs,

@@ -104,6 +104,18 @@ const articleFixture: CanonicalArticle = {
   ],
 };
 
+// giorgia#91: the optional source-partner banner must match between the
+// declarative template and the local renderer.
+const sourcePartnerFixture: CanonicalArticle = {
+  ...articleFixture,
+  sourcePartner: {
+    label: 'Partner outlet',
+    name: 'Tom & Jerry <Pro>',
+    url: 'https://www.diarioantofagasta.cl/',
+    logo: { url: 'https://cdn.modoitaliano.fm/partners/diario-antofagasta.png', alt: 'Diario Antofagasta', width: 360, height: 80 },
+  },
+};
+
 const homepageFixture: CanonicalArticle = {
   ...baseFixture,
   slug: '/',
@@ -149,6 +161,7 @@ const linkInBioFixture: CanonicalArticle = {
 describe('declarative template output parity', () => {
   it.each([
     ['article-page', articleFixture],
+    ['article-page', sourcePartnerFixture],
     ['homepage', homepageFixture],
     ['category-page', categoryFixture],
     ['search-page', searchFixture],

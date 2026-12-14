@@ -127,7 +127,8 @@ export const cronkiteManifest = {
       'footers/footer-full': partial('footers/footer-full'),
       'shell/doc-end': partial('shell/doc-end', ['components/stream-player']),
       'components/stream-player': partial('components/stream-player'),
-      'components/article-main': partial('components/article-main', ['components/body-block', 'components/snack']),
+      'components/article-main': partial('components/article-main', ['components/source-partner-banner', 'components/body-block', 'components/snack']),
+      'components/source-partner-banner': partial('components/source-partner-banner'),
       'components/body-block': partial('components/body-block', [
         'blocks/audio', 'blocks/data-table', 'blocks/divider', 'blocks/heading',
         'blocks/image', 'blocks/info-box', 'blocks/instagram', 'blocks/key-points',

@@ -54,6 +54,24 @@ identity remains CMS-owned. This uses the existing canonical-document schema
 and Cronkite helpers. Storybook includes single-author, multiple-author,
 long-credit, and dark-mode article examples.
 
+## Source partner banner
+
+An `article-page` document may carry an optional top-level `sourcePartner`
+object: `label` (the banner prefix, already in the document's language, supplied
+by the producer), `name` (the partner's display name), `url` (an absolute
+`http(s)` link), and an optional `logo` with `url`, `alt`, and integer `width`
+and `height`. The banner is the first child of the article body column, before
+the body blocks, and is a single link with `target='_blank'` and `rel='noopener'`.
+It uses the editorial red accent as a left rule, with light and dark variants.
+
+An absent `sourcePartner` renders nothing, and the page HTML stays byte-identical
+to the output without the member. Handlebars escapes `label`, `name`, and the
+logo attributes as ordinary text, so `&` and `<` appear as `&amp;` and `&lt;`.
+The template adds no language-specific label, so a missing `label` shows the
+name alone. The banner does not apply to live stories, the homepage, category
+cards, feeds, social images, or standalone pages. The template does not check
+the URL scheme; producers are responsible for `http(s)` URLs.
+
 Search copy is complete for Spanish, English, and Italian, including headings,
 form labels, empty and error states, result grammar, and pagination. It is
 serialized into the page for the client-side search script instead of being
@@ -103,6 +121,8 @@ and accept values this release does not know where a fallback exists:
 | Spotify `embedKind` other than track/album/playlist/episode/show | Passed to Spotify as sent (lowercase letters only, as the manifest's `embedRegistry.spotify.kind` pattern) |
 | `heroLayout` other than spotlight/editorial | Treated as absent |
 | Embed provider the helper does not declare | `embedUrl` yields `''`; the guarded embed is omitted |
+| `sourcePartner` without `name` or `url` | No banner is rendered |
+| `sourcePartner.logo` absent or without `url` | Text-only banner, with no `img` element |
 
 Every `embedUrl` call (X, TikTok, Spotify) sits inside `{{#with (embedUrl ...)}}`,
 so an empty result renders no iframe.
