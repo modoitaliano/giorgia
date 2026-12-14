@@ -266,6 +266,17 @@ TV images ship in the bundle under `modoitaliano/tv/` and are referenced bundle-
 
 `featuredImage`, and the image blocks of a body, may carry the original's `width` and `height` (integers, pixels) and `variants`, an array of `{ url, width, height }` sorted by width ascending and holding only variants that exist. All three are optional and the original `url` is unchanged. When `variants` is present the templates emit `srcset` (the variants plus the original, when its width is known) and `sizes` for the slot, with `width` and `height` set; when it is absent they emit the original `url` exactly as before. Images below the fold are `loading='lazy'`; the lead image of a page is not, and carries `fetchpriority='high'`. The markup is written out at each image (Cronkite's contract lets a template name a partial only once, so a shared partial cannot serve a template with several images). Unknown extra fields are ignored. CSS background images (the editorial hero and the landing story card) cannot use `srcset` and still load the original.
 
+## Broadway templates
+
+The `./broadway` export carries the Broadway template contract `broadway-template/1` (`BROADWAY_TEMPLATE_CONTRACT`). It is a browser-safe ESM module with `index.d.ts` types, built to `dist/broadway/`.
+
+- Exports: `BROADWAY_TEMPLATE_CONTRACT`, the `BroadwayTemplate`, `BroadwayFontFace`, `BroadwayInputSchema` and `BroadwayInputProperty` types, `broadwayFontFaces`, `broadwayAssets` and `broadwayTemplates`. `react` and `react-dom` are peer dependencies.
+- Fonts: each face's `url` is `new URL('../fonts/<file>.woff2', import.meta.url).href`, resolving to `dist/fonts/` (copied from `src/styles/fonts/`). WOFF2 only; no font file is copied into `src/broadway`.
+- Assets: static images are `new URL('./assets/<file>', import.meta.url).href` and ship from `dist/broadway/assets/` (copied by the build). The packaged files are `mi.svg`, `modoitaliano-youtube-promo.jpg` and `logo-sanremo.svg`.
+- Rules: no `node:*` imports, no `?raw`, no top-level await, no root-relative asset paths, no Tailwind class names; components are pure renders with inline styles and no effects or data fetching.
+- Tests: `src/broadway/*.test.ts` run under `npx vitest run --project unit src/broadway`. Source scans always run; the `dist/broadway` font, asset and browser-safety checks run after `npm run build` and skip otherwise.
+- Templates: `broadwayTemplates` holds the eight `broadway-template/1` entries, in order: `modoitaliano_post`, `modoitaliano_giorgia_post`, `modoitaliano_giorgia_story`, `modoitaliano_giorgia_youtube_thumbnail`, `modoitaliano_giorgia_youtube_promo_post`, `modoitaliano_giorgia_youtube_promo_story`, `sanremo_post_16x9_giorgia`, `sanremo_story_16x9_giorgia`. Components are pure renders with inline styles. Packaged assets: `mi.svg`, `modoitaliano-youtube-promo.jpg`, `logo-sanremo.svg`. Stories: `stories/react/BroadwayTemplates.stories.tsx`.
+
 ## Publish flow
 
 - CI validates typecheck, unit tests, and package build on pull requests and `main` pushes.
