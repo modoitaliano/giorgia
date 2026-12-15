@@ -11,6 +11,8 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 // Golden captured from the unmodified article-page template at base 3045667
 // (package.json version 0.1.132), before the source-partner banner was added.
 // The fixture below must stay identical to the one used for the capture.
+// The stylesheet version query (giorgia.css?v=X.Y.Z) is normalized to the
+// captured 0.1.132 before comparing, so release version bumps do not break the golden.
 const GOLDEN_BYTES = 73480;
 const GOLDEN_SHA256 = 'e9f81bcf64680e2c0a590a5f211b539ab87d25a04c741c5ef473ae72e6d462d6';
 
@@ -53,6 +55,11 @@ function withPartner(sourcePartner: unknown): CanonicalArticle {
   return { ...goldenFixture, sourcePartner } as unknown as CanonicalArticle;
 }
 
+// Rewrites the package version embedded in the stylesheet link to the golden's 0.1.132.
+function normalizeStylesheetVersion(html: string): string {
+  return html.replace(/giorgia\.css\?v=\d+\.\d+\.\d+/, 'giorgia.css?v=0.1.132');
+}
+
 function bannerOf(html: string): string {
   const start = html.indexOf('<aside');
   if (start === -1) return '';
@@ -61,7 +68,7 @@ function bannerOf(html: string): string {
 
 describe('source-partner banner', () => {
   it('renders an article without sourcePartner byte-identically to the base golden', () => {
-    const html = render(goldenFixture);
+    const html = normalizeStylesheetVersion(render(goldenFixture));
     expect(Buffer.byteLength(html, 'utf8')).toBe(GOLDEN_BYTES);
     expect(createHash('sha256').update(html).digest('hex')).toBe(GOLDEN_SHA256);
     expect(html).not.toContain('data-source-partner');
