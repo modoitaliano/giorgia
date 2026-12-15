@@ -95,8 +95,18 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/clouseau-base" "$BASE_SHA"
           cd "$RUNNER_TEMP/clouseau-base"
           npm ci
-          npm run test:coverage
+          # A push's base is its parent commit, which may itself be red; a fix-forward commit must not inherit that red.
+          # Vitest writes no report for a failing run unless reportOnFailure is set. Only a failed push base run is tolerated,
+          # and the report must still exist, parse and produce a non-empty baseline or this step fails. Pull requests stay strict.
+          base_status=0
+          npm run test:coverage -- --coverage.reportOnFailure || base_status=$?
+          if test "$base_status" != 0; then
+            if test "$EVENT_NAME" != push; then exit "$base_status"; fi
+            echo "::warning::Base revision $BASE_SHA fails npm run test:coverage (exit $base_status); continuing only if it wrote a coverage report for the changed-line baseline."
+          fi
+          node -e 'JSON.parse(require("fs").readFileSync("coverage/coverage-final.json", "utf8"))'
           node "$GITHUB_WORKSPACE/.clouseau-ci/bin/coverage-gate.cjs" totals coverage/coverage-final.json src istanbul > "$GITHUB_WORKSPACE/coverage/coverage-baseline.json"
+          test -s "$GITHUB_WORKSPACE/coverage/coverage-baseline.json"
           cd "$GITHUB_WORKSPACE"
           git worktree remove --force "$RUNNER_TEMP/clouseau-base"
       - name: Set up Python for frozen shared tests
