@@ -38,7 +38,7 @@ export default defineConfig({
           name: 'unit',
           environment: 'node',
           include: ['src/**/*.test.ts'],
-          exclude: ['src/scenes/**'],
+          exclude: ['src/scenes/**', 'src/program-widgets/**'],
         },
       },
       {
@@ -47,7 +47,13 @@ export default defineConfig({
         test: {
           name: 'scenes',
           environment: 'happy-dom',
-          include: ['src/scenes/**/*.test.ts', 'src/scenes/**/*.test.tsx'],
+          include: [
+            'src/scenes/**/*.test.ts',
+            'src/scenes/**/*.test.tsx',
+            // Program-output widgets moved from @gaulatti/bleecker.
+            'src/program-widgets/**/*.test.ts',
+            'src/program-widgets/**/*.test.tsx',
+          ],
           setupFiles: ['test-setup/scenes.setup.ts'],
         },
       },

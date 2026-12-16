@@ -54,6 +54,11 @@
       "types": "./dist/scenes/index.d.ts",
       "import": "./dist/scenes/index.js"
     },
+    "./program-widgets": {
+      "types": "./dist/program-widgets/index.d.ts",
+      "import": "./dist/program-widgets/index.js"
+    },
+    "./program-widgets/program-widgets.css": "./dist/program-widgets/program-widgets.css",
     "./components/live-program": {
       "types": "./dist/components/live-program/LiveProgram.d.ts",
       "import": "./dist/components/live-program/LiveProgram.js"
@@ -77,7 +82,7 @@
     "build:navigation": "vite build --config vite.config.navigation.ts",
     "generate:contract-types": "node scripts/generate-contract-types.mjs",
     "build:contract": "node scripts/build-contract.mjs",
-    "build": "npm run clean && npm run build:css && npm run build:live-program && npm run build:navigation && npm run generate:contract-types && tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs'); fs.cpSync('src/styles/fonts','dist/fonts',{recursive:true}); fs.copyFileSync('src/styles/fonts.css','dist/fonts/fonts.css'); fs.cpSync('src/templates/assets','dist/assets',{recursive:true}); fs.cpSync('src/video/assets','dist/video/assets',{recursive:true}); fs.cpSync('src/broadway/assets','dist/broadway/assets',{recursive:true})\" && npm run build:contract",
+    "build": "npm run clean && npm run build:css && npm run build:live-program && npm run build:navigation && npm run generate:contract-types && tsc -p tsconfig.build.json && node -e \"const fs=require('node:fs'); fs.cpSync('src/styles/fonts','dist/fonts',{recursive:true}); fs.copyFileSync('src/styles/fonts.css','dist/fonts/fonts.css'); fs.cpSync('src/templates/assets','dist/assets',{recursive:true}); fs.cpSync('src/video/assets','dist/video/assets',{recursive:true}); fs.cpSync('src/broadway/assets','dist/broadway/assets',{recursive:true}); fs.copyFileSync('src/program-widgets/program-widgets.css','dist/program-widgets/program-widgets.css')\" && npm run build:contract",
     "storybook": "npm run storybook:assets && storybook dev -p 6006",
     "build-storybook": "npm run storybook:assets && storybook build",
     "typecheck": "npm run generate:contract-types && tsc --noEmit -p tsconfig.json",
@@ -102,6 +107,7 @@
     "framer-motion": "^12.38.0",
     "handlebars": "^4.7.8",
     "hls.js": "^1.6.15",
+    "livekit-client": "2.21.0",
     "lucide-react": "^1.11.0",
     "qrcode-generator": "^2.0.4",
     "remotion": "4.0.524",

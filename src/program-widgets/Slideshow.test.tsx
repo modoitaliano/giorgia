@@ -1,0 +1,127 @@
+import { act } from 'react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Slideshow } from './Slideshow.js';
+import { render } from '../scenes/testing/videoHelpers.js';
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe('Slideshow broadcast loading', () => {
+  it('eagerly loads every frame and never advances to an unloaded image', async () => {
+    vi.useFakeTimers();
+    const view = await render(<Slideshow images={['/roma-1.avif', '/roma-2.avif', '/roma-3.avif']} intervalMs={1000} kenBurns={false} />);
+
+    const frames = Array.from(view.container.querySelectorAll('img'));
+    frames.forEach((frame) => {
+      expect(frame.getAttribute('loading')).toBe('eager');
+      expect(frame.getAttribute('decoding')).toBe('async');
+    });
+
+    act(() => frames[0].dispatchEvent(new Event('load')));
+    expect(frames[0].style.opacity).toBe('1');
+
+    act(() => vi.advanceTimersByTime(1000));
+    expect(frames[0].style.opacity).toBe('1');
+    expect(frames[1].style.opacity).toBe('0');
+
+    act(() => frames[1].dispatchEvent(new Event('load')));
+    act(() => vi.advanceTimersByTime(1000));
+    expect(frames[1].style.opacity).toBe('1');
+    act(() => vi.advanceTimersByTime(900));
+    expect(frames[0].style.opacity).toBe('0');
+    expect(frames[1].style.opacity).toBe('1');
+  });
+
+  it('never dips to black between photos: the outgoing image stays opaque under the incoming one', async () => {
+    vi.useFakeTimers();
+    const view = await render(<Slideshow images={['/a.avif', '/b.avif']} intervalMs={1000} transitionMs={400} kenBurns={false} />);
+    const [first, second] = Array.from(view.container.querySelectorAll('img'));
+    act(() => first.dispatchEvent(new Event('load')));
+    act(() => second.dispatchEvent(new Event('load')));
+
+    act(() => vi.advanceTimersByTime(1000));
+    expect(second.style.opacity).toBe('1'); expect(second.style.zIndex).toBe('2');
+    expect(first.style.opacity).toBe('1'); expect(first.style.zIndex).toBe('1');
+
+    // Once the incoming image covers it, the outgoing one is dropped.
+    act(() => vi.advanceTimersByTime(400));
+    expect(first.style.opacity).toBe('0');
+  });
+
+  it('still cross-fades images that do not fill the frame', async () => {
+    vi.useFakeTimers();
+    const view = await render(<Slideshow images={['/a.avif', '/b.avif']} intervalMs={1000} transitionMs={400} kenBurns={false} fitMode='contain' />);
+    const [first, second] = Array.from(view.container.querySelectorAll('img'));
+    act(() => first.dispatchEvent(new Event('load')));
+    act(() => second.dispatchEvent(new Event('load')));
+    act(() => vi.advanceTimersByTime(1000));
+    expect(second.style.opacity).toBe('1');
+    expect(first.style.opacity).toBe('0');
+  });
+
+  it('shows the first image at once, without fading up from black, then fades between images', async () => {
+    vi.useFakeTimers();
+    const view = await render(<Slideshow images={['/a.avif', '/b.avif']} intervalMs={1000} transitionMs={400} kenBurns={false} />);
+    const [first, second] = Array.from(view.container.querySelectorAll('img'));
+
+    expect(first.style.transition).toBe('none');
+    act(() => first.dispatchEvent(new Event('load')));
+    expect(first.style.opacity).toBe('1');
+    expect(first.style.transition).toBe('none');
+
+    // After the first image has painted, later changes fade.
+    act(() => vi.advanceTimersByTime(50));
+    expect(first.style.transition).toBe('opacity 400ms ease-in-out');
+    expect(second.style.transition).toBe('opacity 400ms ease-in-out');
+  });
+
+  it('keeps the outgoing image moving until its giorgia-fade-out ends, so it never snaps back to size', async () => {
+    vi.useFakeTimers();
+    const view = await render(<Slideshow images={['/a.avif', '/b.avif']} intervalMs={1000} transitionMs={400} />);
+    const [first, second] = Array.from(view.container.querySelectorAll('img'));
+    act(() => first.dispatchEvent(new Event('load')));
+    act(() => second.dispatchEvent(new Event('load')));
+    act(() => vi.advanceTimersByTime(50));
+    const firstMotion = first.style.animation;
+    expect(firstMotion).toContain('slideshowKenBurns0');
+    expect(second.style.animation).toBe('');
+
+    // The switch: the second image starts its own motion, the first keeps the one it had.
+    act(() => vi.advanceTimersByTime(950));
+    expect(second.style.opacity).toBe('1');
+    expect(first.style.opacity).toBe('1');
+    expect(second.style.animation).toContain('slideshowKenBurns1');
+    expect(first.style.animation).toBe(firstMotion);
+
+    // Only once it is invisible is the motion dropped.
+    act(() => vi.advanceTimersByTime(399));
+    expect(first.style.animation).toBe(firstMotion);
+    act(() => vi.advanceTimersByTime(1));
+    expect(first.style.animation).toBe('');
+    expect(second.style.animation).toContain('slideshowKenBurns1');
+  });
+
+  it('restarts the motion of an image when it comes back', async () => {
+    vi.useFakeTimers();
+    const view = await render(<Slideshow images={['/a.avif', '/b.avif']} intervalMs={1000} transitionMs={400} />);
+    const [first, second] = Array.from(view.container.querySelectorAll('img'));
+    act(() => first.dispatchEvent(new Event('load')));
+    act(() => second.dispatchEvent(new Event('load')));
+    act(() => vi.advanceTimersByTime(1000));
+    act(() => vi.advanceTimersByTime(1000));
+    expect(first.style.opacity).toBe('1');
+    // A different animation name than its first run, which is what makes the browser start it again.
+    expect(first.style.animation).toContain('slideshowKenBurns0');
+    expect(second.style.animation).toContain('slideshowKenBurns1');
+    act(() => vi.advanceTimersByTime(1000));
+    expect(second.style.animation).toContain('slideshowKenBurns1');
+  });
+
+  it('keeps its images in their own layer so components placed over it stay on top', async () => {
+    const view = await render(<Slideshow images={['/a.avif']} kenBurns={false} />);
+    const root = view.container.firstElementChild as HTMLElement;
+    expect(root.style.isolation).toBe('isolate');
+    expect(root.style.zIndex).toBe('');
+  });
+});
