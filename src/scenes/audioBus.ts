@@ -34,6 +34,11 @@ export interface ProgramAudioBusSource {
   subscribe(programId: string, listener: (snapshot: ProgramAudioBusSnapshot) => void): () => void;
   /** The output level, read every frame by meters; optional for sources with no level. */
   getSignal?(programId: string): ProgramAudioBusSignal;
+  /**
+   * Fills `into` with the bus's frequency spectrum now (as AnalyserNode.getByteFrequencyData does, from
+   * an analyser of fftSize 256) and says whether anything is sounding; optional for sources with none.
+   */
+  getFrequencies?(programId: string, into: Uint8Array): boolean;
 }
 
 export const EMPTY_AUDIO_BUS_SNAPSHOT: ProgramAudioBusSnapshot = {

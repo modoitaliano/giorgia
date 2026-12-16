@@ -19,13 +19,13 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-function fakeBus(signal?: { rms: number; peak: number }) {
+function fakeBus(spectrum?: { level: number }) {
   let listener: ((s: ProgramAudioBusSnapshot) => void) | null = null;
   const bus: ProgramAudioBusSource & { push(s: Partial<ProgramAudioBusSnapshot>): void } = {
     getSnapshot: vi.fn(() => ({ ...EMPTY_AUDIO_BUS_SNAPSHOT, currentTimeMs: 5000, durationMs: 60000 })),
     subscribe: vi.fn((_id: string, l: (s: ProgramAudioBusSnapshot) => void) => { listener = l; return () => { listener = null; }; }),
     push: (s) => listener?.({ ...EMPTY_AUDIO_BUS_SNAPSHOT, ...s }),
-    ...(signal ? { getSignal: vi.fn(() => signal) } : {}),
+    ...(spectrum ? { getFrequencies: vi.fn((_id: string, into: Uint8Array) => { into.fill(spectrum.level); return spectrum.level > 0; }) } : {}),
   };
   return bus;
 }
@@ -56,14 +56,15 @@ it('a file of its own wins over the bus', () => {
   expect(bus.subscribe).not.toHaveBeenCalled();
 });
 
-it('draws the bus level from the centre out to the peak, and a flat line in silence', () => {
-  const signal = { rms: 0.2, peak: 0.5 };
-  const bus = fakeBus(signal);
+it('draws the bus spectrum as it draws its own file, and a flat line in silence', () => {
+  const spectrum = { level: 128 };
+  const bus = fakeBus(spectrum);
   render(<ModoItalianoGiorgiaPodcastPlayer programId='p' audioBus={bus} progress='meter' />);
-  // 20 of 40 steps lit, each drawn on both sides of the centre.
-  expect(ctx.fillRect).toHaveBeenCalledTimes(40);
+  // The 80 bars of the player's own spectrum.
+  expect(ctx.fillRect).toHaveBeenCalledTimes(80);
+  expect(ctx.fillRect).toHaveBeenCalledWith(12, (120 - 128 / 255 * 100) / 2, 5, 128 / 255 * 100);
   ctx.fillRect.mockClear();
-  signal.peak = 0;
+  spectrum.level = 0;
   act(() => frames.at(-1)!(0));
   expect(ctx.fillRect).toHaveBeenCalledTimes(1);
 });

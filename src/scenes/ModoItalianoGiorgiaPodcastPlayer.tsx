@@ -109,21 +109,11 @@ export function ModoItalianoGiorgiaPodcastPlayer({
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = THEME.signal;
       const playing = audioRef.current && !audioRef.current.paused;
-      const level = bus?.getSignal?.(programId);
-      if (level && level.peak > 0.001 && !motion.matches) {
-        // The bus gives a level, not frequencies: bars from the centre out to the peak, the RMS brighter.
-        const half = canvas.width / 2;
-        for (let i = 0; i < 40; i++) {
-          const at = i / 40;
-          const lit = at < level.peak;
-          if (!lit) continue;
-          const height = Math.max(6, 100 * (1 - at * 0.55));
-          ctx.globalAlpha = at < level.rms ? 1 : 0.55;
-          ctx.fillRect(half + i * 12, (120 - height) / 2, 5, height);
-          ctx.fillRect(half - (i + 1) * 12 + 7, (120 - height) / 2, 5, height);
-        }
-      } else if (playing && analyserRef.current && !motion.matches) {
-        analyserRef.current.getByteFrequencyData(data);
+      // The same spectrum whether the player plays its file or shows the program bus.
+      const sounding = !motion.matches && (bus
+        ? Boolean(bus.getFrequencies?.(programId, data))
+        : Boolean(playing && analyserRef.current && (analyserRef.current.getByteFrequencyData(data), true)));
+      if (sounding) {
         for (let i = 0; i < 80; i++) {
           const height = Math.max(2, data[i] / 255 * 100);
           ctx.globalAlpha = 0.5 + height / 200;
