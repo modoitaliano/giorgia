@@ -54,3 +54,6 @@ export * from "./programSequence.js";
 // The program output's video player: a file or an HLS stream, cued on its first frame while staged.
 export { VideoStream } from "./VideoStream.js";
 export type { VideoStreamProps } from "./VideoStream.js";
+// The legacy `modoitaliano-podcast-player` scene, moved here from @gaulatti/bleecker.
+export { ModoItalianoPodcastPlayer, formatPodcastTime } from "./ModoItalianoPodcastPlayer.js";
+export type { ModoItalianoPodcastPlayerSceneProps } from "./ModoItalianoPodcastPlayer.js";
