@@ -16,7 +16,7 @@ export { ModoItalianoGiorgiaBracket } from './ModoItalianoGiorgiaBracket.js';
 export type { ModoItalianoBracketProps, SongCatalogItem } from './ModoItalianoGiorgiaBracket.js';
 export * from './bracketModel.js';
 export { ModoItalianoGiorgiaPodcastPlayer } from './ModoItalianoGiorgiaPodcastPlayer.js';
-export type { ModoItalianoPodcastPlayerProps } from './ModoItalianoGiorgiaPodcastPlayer.js';
+export type { ModoItalianoPodcastPlayerProps, PodcastPlayerProgress } from './ModoItalianoGiorgiaPodcastPlayer.js';
 export { ModoItalianoGiorgiaClock } from './ModoItalianoGiorgiaClock.js';
 export type { ModoItalianoGiorgiaClockProps } from './ModoItalianoGiorgiaClock.js';
 export { ModoItalianoGiorgiaProgramRow } from './ModoItalianoGiorgiaProgramRow.js';
@@ -29,6 +29,7 @@ export { resolveProgramRow } from './programRow.js';
 export type { ProgramRowPlan, ProgramRowClockType, ProgramRowChyronType } from './programRow.js';
 export {
   EMPTY_AUDIO_BUS_SNAPSHOT,
+  type ProgramAudioBusSignal,
   type ProgramAudioBusSnapshot,
   type ProgramAudioBusSource,
   type ProgramAudioBusTrack,

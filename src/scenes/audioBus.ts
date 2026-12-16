@@ -23,9 +23,17 @@ export interface ProgramAudioBusSnapshot {
   isPlaying: boolean;
 }
 
+/** The bus's output level now, 0 to 1. */
+export interface ProgramAudioBusSignal {
+  rms: number;
+  peak: number;
+}
+
 export interface ProgramAudioBusSource {
   getSnapshot(programId: string): ProgramAudioBusSnapshot;
   subscribe(programId: string, listener: (snapshot: ProgramAudioBusSnapshot) => void): () => void;
+  /** The output level, read every frame by meters; optional for sources with no level. */
+  getSignal?(programId: string): ProgramAudioBusSignal;
 }
 
 export const EMPTY_AUDIO_BUS_SNAPSHOT: ProgramAudioBusSnapshot = {

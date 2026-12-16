@@ -1,11 +1,29 @@
 import React, { useEffect, useRef, useState } from 'react';
+import type { ProgramAudioBusSource } from './audioBus.js';
+
+/** `bar`: the progress bar and times under the spectrum; `meter`: the spectrum alone. */
+export type PodcastPlayerProgress = 'bar' | 'meter';
+
 export interface ModoItalianoPodcastPlayerProps {
   show?: boolean;
   coverUrl?: string;
   episodeTitle?: string;
   showName?: string;
+  /** The file the player plays itself. Empty with `audioBus` and `programId`: the player shows the program bus. */
   audioUrl?: string;
   masterGain?: number;
+  /**
+   * `meter` hides the progress bar and times, for a file whose length is not the segment's: an intro or an
+   * outro inside a longer file would show only part of a bar.
+   */
+  progress?: PodcastPlayerProgress;
+  /** The program whose audio bus the player shows when it has no `audioUrl`. */
+  programId?: string;
+  /**
+   * The program audio bus. With it, `programId` and no `audioUrl`, the player plays nothing: the bus plays
+   * the file as a song, which keeps playing across scene changes, and the player shows its progress and level.
+   */
+  audioBus?: ProgramAudioBusSource;
 }
 
 const THEME = {
@@ -22,7 +40,9 @@ function timestamp(seconds: number) {
 /** Independent Giorgia presentation; the original podcast player remains unchanged. */
 export function ModoItalianoGiorgiaPodcastPlayer({
   show = true, coverUrl = '', episodeTitle = '', showName = '', audioUrl = '', masterGain = 1,
+  progress = 'bar', programId = '', audioBus,
 }: ModoItalianoPodcastPlayerProps) {
+  const bus = !audioUrl && programId && audioBus ? audioBus : null;
   const audioRef = useRef<HTMLAudioElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const contextRef = useRef<AudioContext | null>(null);
@@ -89,7 +109,20 @@ export function ModoItalianoGiorgiaPodcastPlayer({
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = THEME.signal;
       const playing = audioRef.current && !audioRef.current.paused;
-      if (playing && analyserRef.current && !motion.matches) {
+      const level = bus?.getSignal?.(programId);
+      if (level && level.peak > 0.001 && !motion.matches) {
+        // The bus gives a level, not frequencies: bars from the centre out to the peak, the RMS brighter.
+        const half = canvas.width / 2;
+        for (let i = 0; i < 40; i++) {
+          const at = i / 40;
+          const lit = at < level.peak;
+          if (!lit) continue;
+          const height = Math.max(6, 100 * (1 - at * 0.55));
+          ctx.globalAlpha = at < level.rms ? 1 : 0.55;
+          ctx.fillRect(half + i * 12, (120 - height) / 2, 5, height);
+          ctx.fillRect(half - (i + 1) * 12 + 7, (120 - height) / 2, 5, height);
+        }
+      } else if (playing && analyserRef.current && !motion.matches) {
         analyserRef.current.getByteFrequencyData(data);
         for (let i = 0; i < 80; i++) {
           const height = Math.max(2, data[i] / 255 * 100);
@@ -104,7 +137,18 @@ export function ModoItalianoGiorgiaPodcastPlayer({
     };
     draw();
     return () => window.cancelAnimationFrame(frame);
-  }, [show]);
+  }, [show, bus, programId]);
+
+  // On the bus, the times are the bus's.
+  useEffect(() => {
+    if (!bus) return;
+    const apply = (snapshot: ReturnType<ProgramAudioBusSource['getSnapshot']>) => {
+      setCurrentTime(snapshot.currentTimeMs / 1000);
+      setDuration(snapshot.durationMs ? snapshot.durationMs / 1000 : 0);
+    };
+    apply(bus.getSnapshot(programId));
+    return bus.subscribe(programId, apply);
+  }, [bus, programId]);
 
   useEffect(() => () => {
     void contextRef.current?.close();
@@ -143,12 +187,13 @@ export function ModoItalianoGiorgiaPodcastPlayer({
       </section>
       <div style={{ position: 'absolute', left: '110px', right: '110px', bottom: '64px', display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <canvas ref={canvasRef} width={960} height={120} aria-hidden='true' style={{ width: '100%', height: '70px', display: 'block', opacity: 0.85 }} />
+          {progress === 'bar' && <>
           <div style={{ position: 'relative', height: '20px', display: 'flex', alignItems: 'center', outline: seekingFocused ? '2px solid white' : 'none', outlineOffset: '5px' }}>
             <div aria-hidden='true' style={{ position: 'absolute', left: 0, right: 0, height: '3px', background: 'rgba(255,255,255,0.22)' }}>
               <div style={{ height: '100%', width: `${duration > 0 ? Math.min(100, currentTime / duration * 100) : 0}%`, background: THEME.signal }} />
             </div>
             <input aria-label='Episode progress' type='range' min={0} max={duration || 0} step={0.1}
-              value={Math.min(currentTime, duration)} disabled={!duration}
+              value={Math.min(currentTime, duration)} disabled={!duration || Boolean(bus)}
               onFocus={() => setSeekingFocused(true)} onBlur={() => setSeekingFocused(false)}
               onChange={(event) => {
                 // Unreachable: the slider sits beside the always-mounted <audio>, so the ref is set whenever it can change.
@@ -159,6 +204,7 @@ export function ModoItalianoGiorgiaPodcastPlayer({
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '30px', fontVariantNumeric: 'tabular-nums', color: 'rgba(255,255,255,0.7)' }}>
             <span>{timestamp(currentTime)}</span><span>{timestamp(duration)}</span>
           </div>
+          </>}
           {failed ? <p role='alert' style={{ margin: 0, fontSize: '28px' }}>Unable to play this audio.</p>
             : blocked ? <button type='button' onClick={() => void play()} style={{ alignSelf: 'flex-start', border: `1px solid ${THEME.signal}`, color: '#fff',
               background: THEME.navy, padding: '8px 18px', fontFamily: THEME.font, fontSize: '28px' }}>Start playback</button> : null}
