@@ -63,7 +63,13 @@ export const ModoItalianoGiorgiaChyron: React.FC<ModoItalianoGiorgiaChyronProps>
 
   const textLeaf = resolveProgramTextLeaf({ contentMode: 'sequence', sequence: normalizedTextSequence }, nowMs, { includeMarquee: true });
   const ctaLeaf = resolveProgramTextLeaf({ contentMode: 'sequence', sequence: normalizedCtaSequence }, nowMs);
-  const headline = (textLeaf?.text.trim() ?? '').toUpperCase();
+  // A line break the operator typed is kept: each line is its own row (e.g. the show name over the date).
+  const headline = (textLeaf?.text ?? '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .join('\n')
+    .toUpperCase();
   const useMarquee = Boolean(textLeaf?.useMarquee);
   const cta = ctaLeaf?.text.trim() ?? '';
 
@@ -71,8 +77,10 @@ export const ModoItalianoGiorgiaChyron: React.FC<ModoItalianoGiorgiaChyronProps>
 
   const availableWidth = (blockWidth || UNMEASURED_WIDTH_PX) - TEXT_INSET_PX;
   // A headline too long for one line at the smallest size wraps onto as many lines as it needs; it is never cut.
-  const wraps = headline.length * HEADLINE_GLYPH * HEADLINE_MIN_PX > availableWidth;
-  const headlineSize = wraps ? HEADLINE_MIN_PX : fitGiorgiaText(headline, availableWidth, HEADLINE_MAX_PX, HEADLINE_MIN_PX, HEADLINE_GLYPH);
+  // Typed lines are fitted by the longest one.
+  const longestLine = headline.split('\n').reduce((longest, line) => (line.length > longest.length ? line : longest), '');
+  const wraps = longestLine.length * HEADLINE_GLYPH * HEADLINE_MIN_PX > availableWidth;
+  const headlineSize = wraps ? HEADLINE_MIN_PX : fitGiorgiaText(longestLine, availableWidth, HEADLINE_MAX_PX, HEADLINE_MIN_PX, HEADLINE_GLYPH);
 
   const headlineStyle: React.CSSProperties = {
     margin: 0,
@@ -144,7 +152,7 @@ export const ModoItalianoGiorgiaChyron: React.FC<ModoItalianoGiorgiaChyronProps>
             // Room for descenders and accents that the tight leading would otherwise clip.
             padding: '0.06em 0',
             // The block is anchored at the bottom, so extra lines grow upwards; nothing is clamped or clipped.
-            ...(wraps ? { textWrap: 'balance', overflowWrap: 'anywhere' } : { whiteSpace: 'nowrap' })
+            ...(wraps ? { whiteSpace: 'pre-line', textWrap: 'balance', overflowWrap: 'anywhere' } : { whiteSpace: headline.includes('\n') ? 'pre' : 'nowrap' })
           }}
         >
           {headline}

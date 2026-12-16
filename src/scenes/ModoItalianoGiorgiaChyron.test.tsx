@@ -80,6 +80,20 @@ it('keeps a short headline on one line', () => {
   expect(headline(view.container)!.style.whiteSpace).toBe('nowrap');
 });
 
+it('keeps the line breaks the operator typed and fits the longest line', () => {
+  const view = render(<ModoItalianoGiorgiaChyron textSequence={manual('ModoItaliano Estrenos \n\n Miércoles 16 de Diciembre')} />);
+  const h2 = headline(view.container)!;
+  expect(h2.textContent).toBe('MODOITALIANO ESTRENOS\nMIÉRCOLES 16 DE DICIEMBRE');
+  expect(h2.style.whiteSpace).toBe('pre');
+  expect(h2.style.fontSize).toBe('120px');
+});
+
+it('keeps typed line breaks when a long headline also wraps', () => {
+  const long = 'Il governo approva la riforma della giustizia dopo una lunga notte\ndi trattative in parlamento e al senato della repubblica';
+  const view = render(<ModoItalianoGiorgiaChyron textSequence={manual(long)} />);
+  expect(headline(view.container)!.style.whiteSpace).toBe('pre-line');
+});
+
 it('keeps its call-to-action shadow when it is not chroma-keyed', () => {
   const view = render(<ModoItalianoGiorgiaChyron textSequence={manual('Ciao')} ctaSequence={manual('In diretta')} />);
   expect(view.getByText('In diretta').style.textShadow).not.toBe('none');
