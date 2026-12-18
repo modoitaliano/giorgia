@@ -3,6 +3,8 @@
 // and keyframes carry the `giorgia-` prefix and live in `@modoitaliano/giorgia/program-widgets/program-widgets.css`.
 
 // Generic program widgets.
+export { PROGRAM_AUDIO_OUTPUT_PORT } from './audioOutputPort.js';
+export type { ProgramAudioAttachment, ProgramAudioOutputPort } from './audioOutputPort.js';
 export { Ticker } from "./Ticker.js";
 export { ChyronHolder } from "./ChyronHolder.js";
 export { BroadcastHeader } from "./BroadcastHeader.js";

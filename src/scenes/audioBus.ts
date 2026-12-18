@@ -32,7 +32,7 @@ export interface ProgramAudioBusSignal {
 export interface ProgramAudioBusSource {
   getSnapshot(programId: string): ProgramAudioBusSnapshot;
   subscribe(programId: string, listener: (snapshot: ProgramAudioBusSnapshot) => void): () => void;
-  /** The output level, read every frame by meters; optional for sources with no level. */
+  /** The program master level when the host has a bus, read every frame by meters; optional for sources with no level. */
   getSignal?(programId: string): ProgramAudioBusSignal;
   /**
    * Fills `into` with the bus's frequency spectrum now (as AnalyserNode.getByteFrequencyData does, from
