@@ -229,6 +229,22 @@ describe('useSSE', () => {
     expect(fetchStub).toHaveBeenCalledOnce();
   });
 
+  it('does not reconnect when a queued reconnect fires after unmount', async () => {
+    const fetchStub = vi.fn().mockRejectedValue(new Error('offline'));
+    vi.stubGlobal('fetch', fetchStub);
+    const clearTimeout = vi.spyOn(window, 'clearTimeout').mockImplementation(() => {});
+    const { unmount } = renderHook(() => useSSE({ url: '/stream', reconnectInterval: 500 }));
+    await settle();
+    expect(vi.getTimerCount()).toBe(1);
+
+    unmount();
+    expect(clearTimeout).toHaveBeenCalledOnce();
+    await settle(500);
+
+    expect(fetchStub).toHaveBeenCalledOnce();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   it('ignores a failure that lands after unmount', async () => {
     let rejectFetch!: (error: Error) => void;
     const fetchStub = vi.fn().mockReturnValue(new Promise((_, reject) => (rejectFetch = reject)));

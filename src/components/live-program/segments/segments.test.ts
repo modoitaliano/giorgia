@@ -124,6 +124,7 @@ describe('articles segment', () => {
       article(5, { slug: '', canonicalUrl: null, categories: undefined }),
       article(6, { url: 42, slug: 'numeric-url' }),
       article(7, { url: null, slug: '?only-query' }),
+      article(8, { slug: 42, canonicalUrl: '/canonical-fallback' }),
     ]);
     const urls = Object.fromEntries((await fetchArticles('es')).map((item) => [item.id, item.url]));
     expect(urls).toEqual({
@@ -134,6 +135,7 @@ describe('articles segment', () => {
       '5': 'https://modoitaliano.fm/',
       '6': 'https://modoitaliano.fm/numeric-url',
       '7': 'https://modoitaliano.fm/',
+      '8': 'https://modoitaliano.fm/canonical-fallback',
     });
   });
 
