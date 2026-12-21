@@ -87,7 +87,7 @@
     "build-storybook": "npm run storybook:assets && storybook build",
     "typecheck": "npm run generate:contract-types && tsc --noEmit -p tsconfig.json",
     "pretest:unit": "npm run generate:contract-types && npm run build:css && npm run build:navigation",
-    "test": "npm run test:unit",
+    "test": "npm run pretest:unit && vitest run --project unit --project scenes",
     "version": "node scripts/stamp-asset-version.mjs && git add src/templates/partials/shell",
     "test:unit": "vitest run --project unit --project scenes",
     "test:coverage": "npm run build:css && npm run build:navigation && vitest run --project unit --project scenes --coverage.enabled --coverage.provider=v8 --coverage.reporter=json --coverage.reportsDirectory=coverage \"--coverage.include=src/**/*.{ts,tsx}\"",

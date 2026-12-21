@@ -2,6 +2,7 @@ const supportedLanguages = ['es', 'en', 'it'] as const;
 
 export const outletConfig = {
   siteName: 'ModoItaliano',
+  defaultDescription: 'ModoItaliano: noticias, música y radio de Italia en español.',
   publicSiteUrl: 'https://modoitaliano.fm',
   cdnUrl: 'https://cdn.modoitaliano.fm',
   contentPath: '/content',

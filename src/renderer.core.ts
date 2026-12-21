@@ -2,6 +2,7 @@ import Handlebars from 'handlebars';
 import { recordIgnoredInput } from './ignored-input.js';
 import { layoutNames, type LayoutName } from './layouts.js';
 import { canonicalArticleSchema, type CanonicalDocument } from './types/canonical-article.js';
+import { outletConfig } from './outlet-config.js';
 
 export type { LayoutName } from './layouts.js';
 
@@ -82,6 +83,8 @@ function registerHelpers(): void {
     return items.slice(start, end);
   });
   Handlebars.registerHelper('uppercase', (value: unknown) => String(value ?? '').toUpperCase());
+  // The outlet's default share description (#93-6), used by the shell when a page has no description or excerpt.
+  Handlebars.registerHelper('outletDescription', () => outletConfig.defaultDescription);
   Handlebars.registerHelper('coalesce', (...args: unknown[]) => args.slice(0, -1).find((value) => value !== null && value !== undefined) ?? null);
   Handlebars.registerHelper('formatDate', (isoString: string) => {
     if (!isoString) return '';

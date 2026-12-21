@@ -13,8 +13,10 @@ const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 // The fixture below must stay identical to the one used for the capture.
 // The stylesheet version query (giorgia.css?v=X.Y.Z) is normalized to the
 // captured 0.1.132 before comparing, so release version bumps do not break the golden.
-const GOLDEN_BYTES = 73480;
-const GOLDEN_SHA256 = 'e9f81bcf64680e2c0a590a5f211b539ab87d25a04c741c5ef473ae72e6d462d6';
+// Re-captured at base a5c1cb7 for modoitaliano/giorgia#93-3 (brand hex literals replaced by theme token utilities).
+// Against the prior golden (73480 bytes), the only differences are those class and inline-style substitutions.
+const GOLDEN_BYTES = 73437;
+const GOLDEN_SHA256 = 'ff1dcf53affc1c843d4d9b7029e6735e3b27d2c99bb0f97f961e90f9fc69e42c';
 
 const goldenFixture = {
   id: 'source-partner-golden',
@@ -88,8 +90,8 @@ describe('source-partner banner', () => {
     expect(banner).toContain('Partner outlet El Diario de Antofagasta');
     expect(banner).toContain("<img src='https://cdn.modoitaliano.fm/partners/diario-antofagasta.png' alt='El Diario de Antofagasta'");
     expect(banner).toContain("width='360' height='80'");
-    expect(banner).toContain('border-l-[#b00058]');
-    expect(banner).toContain('dark:border-l-[#ff3c9d]');
+    expect(banner).toContain('border-l-accent');
+    expect(banner).toContain('dark:border-l-primary');
     expect(banner).toContain('dark:bg-white');
   });
 

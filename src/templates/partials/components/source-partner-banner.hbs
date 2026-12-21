@@ -1,6 +1,6 @@
 {{#with sourcePartner}}{{#if name}}{{#if url}}
 <aside class='not-prose mb-8' data-source-partner>
-  <a href='{{url}}' target='_blank' rel='noopener' class='flex items-center justify-between gap-6 border border-slate-200 dark:border-slate-800 border-l-4 border-l-[#b00058] dark:border-l-[#ff3c9d] bg-white dark:bg-slate-950 px-6 py-4 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors'>
+  <a href='{{url}}' target='_blank' rel='noopener' class='flex items-center justify-between gap-6 border border-slate-200 dark:border-slate-800 border-l-4 border-l-accent dark:border-l-primary bg-white dark:bg-slate-950 px-6 py-4 hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors'>
     <span class='text-base font-semibold text-slate-900 dark:text-slate-100 font-sans'>{{#if label}}{{label}} {{/if}}{{name}}</span>
     {{#if logo.url}}<img src='{{logo.url}}' alt='{{logo.alt}}' class='h-10 w-auto max-w-[45%] object-contain dark:bg-white dark:rounded dark:px-2'{{#if logo.width}}{{#if logo.height}} width='{{logo.width}}' height='{{logo.height}}'{{/if}}{{/if}} loading='lazy' decoding='async' />{{/if}}
   </a>

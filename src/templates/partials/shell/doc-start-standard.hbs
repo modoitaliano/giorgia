@@ -16,10 +16,10 @@
         <link rel='preload' as='image' href='{{featuredImage.url}}'{{#if featuredImage.variants}} imagesrcset='{{#each featuredImage.variants}}{{url}} {{width}}w{{#unless @last}}, {{/unless}}{{/each}}{{#if featuredImage.width}}, {{featuredImage.url}} {{featuredImage.width}}w{{/if}}' imagesizes='100vw'{{/if}} fetchpriority='high' />
       {{/if}}
     {{/if}}
-    <meta name='description' content='{{#if seo.metaDescription}}{{seo.metaDescription}}{{else}}{{excerpt}}{{/if}}' />
+    <meta name='description' content='{{#if seo.metaDescription}}{{seo.metaDescription}}{{else if excerpt}}{{excerpt}}{{else if (eq layout "category-page")}}{{#with (lookup categories 0)}}{{name}}{{else}}{{title}}{{/with}} — {{outletDescription}}{{else}}{{outletDescription}}{{/if}}' />
     <link rel='canonical' href='{{canonicalUrl}}' />
     <meta property='og:title' content='{{#if seo.metaTitle}}{{seo.metaTitle}}{{else}}{{title}} | ModoItaliano{{/if}}' />
-    <meta property='og:description' content='{{#if seo.metaDescription}}{{seo.metaDescription}}{{else}}{{excerpt}}{{/if}}' />
+    <meta property='og:description' content='{{#if seo.metaDescription}}{{seo.metaDescription}}{{else if excerpt}}{{excerpt}}{{else if (eq layout "category-page")}}{{#with (lookup categories 0)}}{{name}}{{else}}{{title}}{{/with}} — {{outletDescription}}{{else}}{{outletDescription}}{{/if}}' />
     <meta property='og:url' content='{{canonicalUrl}}' />
     <meta property='og:site_name' content='ModoItaliano' />
     {{#if (eq layout 'article-page')}}
@@ -44,7 +44,7 @@
     {{/with}}
     <meta name='twitter:site' content='@modoitaliano' />
     <meta name='twitter:title' content='{{#if seo.metaTitle}}{{seo.metaTitle}}{{else}}{{title}} | ModoItaliano{{/if}}' />
-    <meta name='twitter:description' content='{{#if seo.metaDescription}}{{seo.metaDescription}}{{else}}{{excerpt}}{{/if}}' />
+    <meta name='twitter:description' content='{{#if seo.metaDescription}}{{seo.metaDescription}}{{else if excerpt}}{{excerpt}}{{else if (eq layout "category-page")}}{{#with (lookup categories 0)}}{{name}}{{else}}{{title}}{{/with}} — {{outletDescription}}{{else}}{{outletDescription}}{{/if}}' />
     <title>{{#if seo.metaTitle}}{{seo.metaTitle}}{{else}}{{title}} | ModoItaliano{{/if}}</title>
     <script>
       document.documentElement.classList.add('spritz-highlights-pending');

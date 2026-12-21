@@ -141,12 +141,12 @@ describe('spotlight hero', () => {
 });
 
 describe('editorial hero', () => {
-  it('uses the first category as its kicker, and the default kicker without one', () => {
+  it('shows the first category in the byline, with no label above the headline (modoitaliano/giorgia#93-1)', () => {
     const withCategory = main(
       page({ showEditorialHero: true, heroTitle: 'Editorial', heroCategories: [{ name: 'Política', slug: 'politica' }] }),
     );
     expect(withCategory).toContain("data-carousel='editorial'");
-    expect(withCategory).toContain('Noticia principal');
+    expect(withCategory).not.toContain('Noticia principal');
     expect(withCategory).toContain('>Política</span>');
     const withoutCategory = main(page({ showEditorialHero: true, heroTitle: 'Editorial', categories: [] }));
     expect(withoutCategory).toContain('>Noticias destacadas</span>');
