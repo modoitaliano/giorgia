@@ -18,6 +18,8 @@ export { Slideshow } from "./Slideshow.js";
 export { StreamWall } from "./StreamWall.js";
 export { WebrtcGuestSource } from "./WebrtcGuestSource.js";
 export type { WebrtcCredentials, WebrtcGuestSourceProps } from "./WebrtcGuestSource.js";
+export { GUEST_MOVE_MS, GUESTS_TOGETHER_MAX, WebrtcGuestsTogether, guestCells, guestGrid } from "./WebrtcGuestsTogether.js";
+export type { GuestCell, WebrtcGuestsTogetherProps } from "./WebrtcGuestsTogether.js";
 export { Scoreboard } from "./Scoreboard.js";
 export type { ScoreboardProps } from "./Scoreboard.js";
 export { CornerBug } from "./CornerBug.js";
