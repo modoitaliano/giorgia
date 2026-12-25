@@ -1,3 +1,23 @@
+/* Crónica faces, shipped with the package (SIL OFL 1.1, see fonts/OFL.txt). Package-private family names,
+   so a host's own Anton or Inter does not clash. font-display: block holds the text until the face loads. */
+@font-face {
+    font-family: 'Giorgia Cronica Display';
+    src: url('./fonts/anton-latin-400-normal.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 900;
+    font-display: block;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Giorgia Cronica Italic';
+    src: url('./fonts/inter-latin-900-italic.woff2') format('woff2');
+    font-style: italic;
+    font-weight: 900;
+    font-display: block;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* Program-output widgets moved from @gaulatti/bleecker v0.1.66 (src/styles). Every class and keyframe carries the giorgia- prefix. */
 
 /* ---- from bleecker src/styles/generic-widgets.css ---- */
@@ -688,7 +708,7 @@
 }
 
 .giorgia-cronica-chyron-line {
-    font-family: 'Impact', 'Arial Black', 'Helvetica Neue Condensed Black', 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Giorgia Cronica Display', 'Impact', 'Arial Black', 'Helvetica Neue Condensed Black', 'Helvetica Neue', Arial, sans-serif;
     font-size: 225px;
     font-weight: 900;
     letter-spacing: 1px;
@@ -704,7 +724,7 @@
     position: absolute;
     top: 175px;
     left: -190px;
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-family: 'Giorgia Cronica Italic', 'Helvetica Neue', Helvetica, Arial, sans-serif;
     font-style: italic;
     font-weight: 900;
     font-size: 88px;

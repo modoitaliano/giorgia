@@ -1,0 +1,3926 @@
+{
+ "react-liveprogram-tv-clockwidget--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "clock-widget",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "cls": "clock-time",
+   "fontFamily": "MuseoModerno, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-cronicabackground--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "cronica-background",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-cronicachyron--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "cronica-layer",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "cls": "cronica-safe-area",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "cronica-chyron",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "DIV",
+   "cls": "cronica-chyron-line",
+   "fontFamily": "Impact, \"Arial Black\", \"Helvetica Neue Condensed Black\", \"Helvetica Neue\", Arial, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "DIV",
+   "cls": "cronica-chyron-line",
+   "fontFamily": "Impact, \"Arial Black\", \"Helvetica Neue Condensed Black\", \"Helvetica Neue\", Arial, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-cronicalayout--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "cronica-layout",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "cls": "cronica-safe-area",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "cronica-reiteramos",
+   "fontFamily": "\"Helvetica Neue\", Helvetica, Arial, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "DIV",
+   "cls": "cronica-chyron",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "DIV",
+   "cls": "cronica-chyron-line",
+   "fontFamily": "Impact, \"Arial Black\", \"Helvetica Neue Condensed Black\", \"Helvetica Neue\", Arial, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "DIV",
+   "cls": "cronica-chyron-line",
+   "fontFamily": "Impact, \"Arial Black\", \"Helvetica Neue Condensed Black\", \"Helvetica Neue\", Arial, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "cronica-chyron-line",
+   "fontFamily": "Impact, \"Arial Black\", \"Helvetica Neue Condensed Black\", \"Helvetica Neue\", Arial, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "clock-widget",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "clock-time",
+   "fontFamily": "MuseoModerno, Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "DIV",
+   "cls": "clock-icon",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-cronicareiteramos--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "cronica-layer",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "cls": "cronica-safe-area",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "cronica-reiteramos",
+   "fontFamily": "\"Helvetica Neue\", Helvetica, Arial, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-logowidget--scene-logo": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "logo-widget bottom-right variant-white   ",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "IMG",
+   "cls": "logo-image",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-logowidget--scene-logo-top-right": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "logo-widget top-right variant-white   ",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "IMG",
+   "cls": "logo-image",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-logowidget--no-logo": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianobracket--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-root absolute inset-0 z-[900]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-stage flex w-full px-8 flex-1 pb-16 justify-between items-stretch relative",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "flex justify-start relative z-10 w-1/2",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-end flex-shrink-0 z-10",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 18,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 19,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 20,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 21,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 22,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 23,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 24,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 25,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 26,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 27,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 28,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 29,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 30,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 31,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 32,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 33,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 34,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 35,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 36,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 37,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 38,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 39,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 40,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 41,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-end flex-shrink-0 z-20 ml-[30px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 42,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 43,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 44,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 45,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 46,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 47,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 48,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 49,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 50,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 51,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 52,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-end flex-shrink-0 z-30 -ml-[370px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 53,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 54,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 55,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 56,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 57,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 58,
+   "tag": "DIV",
+   "cls": "flex justify-end relative z-10 w-1/2",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 59,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-start flex-shrink-0 z-30 -mr-[370px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 60,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 61,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 62,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 63,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 64,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 65,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-start flex-shrink-0 z-20 mr-[30px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 66,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 67,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 68,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 69,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 70,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 71,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 72,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 73,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 74,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 75,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 76,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-start flex-shrink-0 z-10",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 77,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 78,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 79,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 80,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 81,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 82,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 83,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 84,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 85,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 86,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 87,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 88,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 89,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 90,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 91,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 92,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 93,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 94,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 95,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 96,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 97,
+   "tag": "DIV",
+   "cls": "absolute top-[100%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center gap-12 z-20 pointer-events-none w-full max-w-[900px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 98,
+   "tag": "DIV",
+   "cls": "flex flex-col items-center bg-[#1D1D1B] p-3 rounded-md shadow-2xl border border-[#3A3A3A]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 99,
+   "tag": "SPAN",
+   "cls": "text-white opacity-80 text-xl font-bold tracking-widest mb-3 uppercase leading-none",
+   "fontFamily": "Outfit, \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 100,
+   "tag": "DIV",
+   "cls": "flex flex-1 flex-col relative justify-center bg-[#1D1D1B] shadow-inner rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 101,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#2B2B2B] relative",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 102,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 103,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 104,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 105,
+   "tag": "DIV",
+   "cls": "flex flex-col items-center opacity-30",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 106,
+   "tag": "SPAN",
+   "cls": "text-white text-xl font-black tracking-widest mb-3 leading-none",
+   "fontFamily": "Outfit, \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 107,
+   "tag": "DIV",
+   "cls": "h-0 min-h-0 flex-1 aspect-square border-2 border-dashed border-white rounded-md",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianobracket--audience-interaction-draw": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-root absolute inset-0 z-[900]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-panel",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-label",
+   "fontFamily": "Outfit, \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-card",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "IMG",
+   "cls": "modoitaliano-bracket-draw-cover",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-copy",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "SPAN",
+   "cls": "modoitaliano-bracket-draw-artist",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "SPAN",
+   "cls": "modoitaliano-bracket-draw-title",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-track",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-progress",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-stage flex w-full px-8 flex-1 pb-16 justify-between items-stretch relative",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "flex justify-start relative z-10 w-1/2",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-end flex-shrink-0 z-10",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 18,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 19,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 20,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 21,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 22,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 23,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 24,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 25,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 26,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 27,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 28,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 29,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 30,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 31,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 32,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 33,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 34,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 35,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 36,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 37,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 38,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 39,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 40,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 41,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 42,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 43,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 44,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 45,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 46,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 47,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 48,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 49,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 50,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-end flex-shrink-0 z-20 ml-[30px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 51,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 52,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 53,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 54,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 55,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 56,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 57,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 58,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 59,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 60,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 61,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-end flex-shrink-0 z-30 -ml-[370px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 62,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 63,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 64,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 65,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 66,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 67,
+   "tag": "DIV",
+   "cls": "flex justify-end relative z-10 w-1/2",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 68,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-start flex-shrink-0 z-30 -mr-[370px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 69,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 70,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 71,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 72,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 73,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 74,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-start flex-shrink-0 z-20 mr-[30px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 75,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 76,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 77,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 78,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 79,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 80,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 81,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 82,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 83,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 84,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 85,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-start flex-shrink-0 z-10",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 86,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 87,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 88,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 89,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 90,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 91,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 92,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 93,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 94,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 95,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 96,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 97,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 98,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 99,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 100,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 101,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 102,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 103,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 104,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 105,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 106,
+   "tag": "DIV",
+   "cls": "absolute top-[100%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center gap-12 z-20 pointer-events-none w-full max-w-[900px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 107,
+   "tag": "DIV",
+   "cls": "flex flex-col items-center bg-[#1D1D1B] p-3 rounded-md shadow-2xl border border-[#3A3A3A]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 108,
+   "tag": "SPAN",
+   "cls": "text-white opacity-80 text-xl font-bold tracking-widest mb-3 uppercase leading-none",
+   "fontFamily": "Outfit, \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 109,
+   "tag": "DIV",
+   "cls": "flex flex-1 flex-col relative justify-center bg-[#1D1D1B] shadow-inner rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 110,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#2B2B2B] relative",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 111,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 112,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 113,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 114,
+   "tag": "DIV",
+   "cls": "flex flex-col items-center opacity-30",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 115,
+   "tag": "SPAN",
+   "cls": "text-white text-xl font-black tracking-widest mb-3 leading-none",
+   "fontFamily": "Outfit, \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 116,
+   "tag": "DIV",
+   "cls": "h-0 min-h-0 flex-1 aspect-square border-2 border-dashed border-white rounded-md",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianobracket--legacy-bracket-draw": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-root absolute inset-0 z-[900]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-panel",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-label",
+   "fontFamily": "Outfit, \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-card",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "IMG",
+   "cls": "modoitaliano-bracket-draw-cover",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-copy",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "SPAN",
+   "cls": "modoitaliano-bracket-draw-artist",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "SPAN",
+   "cls": "modoitaliano-bracket-draw-title",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-track",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-draw-progress",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "modoitaliano-bracket-stage flex w-full px-8 flex-1 pb-16 justify-between items-stretch relative",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "flex justify-start relative z-10 w-1/2",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-end flex-shrink-0 z-10",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 18,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 19,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 20,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 21,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 22,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 23,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 24,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 25,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 26,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 27,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 28,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 29,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 30,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 31,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 32,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 33,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 34,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 35,
+   "tag": "DIV",
+   "cls": "flex items-center flex-1 min-w-0 h-full ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 36,
+   "tag": "IMG",
+   "cls": "w-[110px] h-full object-cover flex-shrink-0",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 37,
+   "tag": "DIV",
+   "cls": "flex flex-col min-w-0 flex-1 justify-center gap-[4px] px-4 text-left items-start",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 38,
+   "tag": "SPAN",
+   "cls": "text-[#aaaaaa] text-[20px] font-bold uppercase truncate leading-none tracking-wide",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 39,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[26px] font-bold uppercase truncate leading-none tracking-wide text-shadow-sm",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 40,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 41,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 42,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 43,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 44,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 45,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 46,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 47,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 48,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 49,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 50,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-end flex-shrink-0 z-20 ml-[30px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 51,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 52,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 53,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 54,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 55,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 56,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 57,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 58,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 59,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 60,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 61,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-end flex-shrink-0 z-30 -ml-[370px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 62,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 63,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 64,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 65,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative ",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 66,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 67,
+   "tag": "DIV",
+   "cls": "flex justify-end relative z-10 w-1/2",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 68,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-start flex-shrink-0 z-30 -mr-[370px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 69,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 70,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 71,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 72,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 73,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 74,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-start flex-shrink-0 z-20 mr-[30px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 75,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 76,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 77,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 78,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 79,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 80,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 81,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 82,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 83,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 84,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 85,
+   "tag": "DIV",
+   "cls": "flex flex-col justify-around h-full py-4 items-start flex-shrink-0 z-10",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 86,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 87,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 88,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 89,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 90,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 91,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 92,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 93,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 94,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 95,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 96,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 97,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 98,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 99,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 100,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 101,
+   "tag": "DIV",
+   "cls": "flex flex-col relative justify-center bg-[#2B2B2B] shadow-lg rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 102,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#3A3A3A] relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 103,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 104,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative flex-row-reverse",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 105,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-right",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 106,
+   "tag": "DIV",
+   "cls": "absolute top-[100%] left-1/2 transform -translate-x-1/2 -translate-y-1/2 flex items-center justify-center gap-12 z-20 pointer-events-none w-full max-w-[900px]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 107,
+   "tag": "DIV",
+   "cls": "flex flex-col items-center bg-[#1D1D1B] p-3 rounded-md shadow-2xl border border-[#3A3A3A]",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 108,
+   "tag": "SPAN",
+   "cls": "text-white opacity-80 text-xl font-bold tracking-widest mb-3 uppercase leading-none",
+   "fontFamily": "Outfit, \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 109,
+   "tag": "DIV",
+   "cls": "flex flex-1 flex-col relative justify-center bg-[#1D1D1B] shadow-inner rounded-sm overflow-hidden",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 110,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 border-b border-[#2B2B2B] relative",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 111,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 112,
+   "tag": "DIV",
+   "cls": "flex items-center h-1/2 relative",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 113,
+   "tag": "SPAN",
+   "cls": "text-[#f3f3f3] text-[20px] font-bold uppercase truncate flex-1 leading-none tracking-wide text-shadow-sm px-2 text-left",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 114,
+   "tag": "DIV",
+   "cls": "flex flex-col items-center opacity-30",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 115,
+   "tag": "SPAN",
+   "cls": "text-white text-xl font-black tracking-widest mb-3 leading-none",
+   "fontFamily": "Outfit, \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 116,
+   "tag": "DIV",
+   "cls": "h-0 min-h-0 flex-1 aspect-square border-2 border-dashed border-white rounded-md",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianochyron--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Outfit, \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "STYLE",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", \"Encode Sans\", system-ui, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianoclock--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "STYLE",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "Outfit, \"Encode Sans\", system-ui, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianodisclaimer--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Encode Sans\", system-ui, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiachyron--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-chyron",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "STYLE",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "H2",
+   "cls": "modoitaliano-giorgia-chyron-headline",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiachyron--key-safe": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-chyron",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "STYLE",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "H2",
+   "cls": "modoitaliano-giorgia-chyron-headline",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiaclock--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-header",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "SPAN",
+   "cls": "giorgia-signal-rule",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiaclock--with-song": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-header",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air-content",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "IMG",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-hero",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-progress",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiaclock--key-safe": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-header",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air-content",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "IMG",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-hero",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-progress",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiaclock--time-override": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-header",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiaclock--playing-track": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-header",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air-content",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-hero",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, system-ui, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-progress",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 18,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiaclock--playing-track-absent": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-header",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air-content",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "IMG",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-hero",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-progress",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiaclock--playing-track-without-artist": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-header",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air-content",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-hero",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-progress",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiaclock--playing-track-with-cover": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-header",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air-content",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "IMG",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-hero",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-progress",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiaclock--cover-placeholder": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-header",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air-content",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-hero",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, system-ui, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-progress",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 18,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiaclock--cover-placeholder-key-safe": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-header",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air-content",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-hero",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, system-ui, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-progress",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 18,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-modoitalianogiorgiaclock--cover-load-error": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-header",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "svg",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "rect",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "path",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "SPAN",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-on-air-content",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-hero",
+   "fontFamily": "\"Barlow Condensed\", system-ui, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, system-ui, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "DIV",
+   "cls": "modoitaliano-giorgia-clock-progress",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 18,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-relojclone--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "reloj-clone-root",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "cls": "clockwrapper",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "clock",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "DIV",
+   "cls": "clock-face",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "DIV",
+   "cls": "number number3",
+   "fontFamily": "MuseoModerno"
+  },
+  {
+   "i": 6,
+   "tag": "DIV",
+   "cls": "number number6",
+   "fontFamily": "MuseoModerno"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "number number9",
+   "fontFamily": "MuseoModerno"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "number number12",
+   "fontFamily": "MuseoModerno"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "hand hour-hand",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "DIV",
+   "cls": "hand minute-hand",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "hand second-hand",
+   "fontFamily": "Barlow, sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-relojdigitalloopclock--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "reloj-digital-loop-root",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "IMG",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "\"Barlow Condensed\", sans-serif"
+  }
+ ],
+ "react-liveprogram-tv-relojloopclock--default": [
+  {
+   "i": 0,
+   "tag": "DIV",
+   "cls": "",
+   "fontFamily": "Barlow, sans-serif"
+  },
+  {
+   "i": 1,
+   "tag": "DIV",
+   "cls": "reloj-loop-root",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 2,
+   "tag": "DIV",
+   "cls": "reloj-loop-card",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 3,
+   "tag": "svg",
+   "cls": "reloj-loop-analog",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 4,
+   "tag": "circle",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 5,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 6,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 7,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 8,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 9,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 10,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 11,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 12,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 13,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 14,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 15,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 16,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 17,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 18,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 19,
+   "tag": "line",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 20,
+   "tag": "circle",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 21,
+   "tag": "circle",
+   "cls": "",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  },
+  {
+   "i": 22,
+   "tag": "P",
+   "cls": "reloj-loop-city-label",
+   "fontFamily": "system-ui, -apple-system, sans-serif"
+  }
+ ]
+}
