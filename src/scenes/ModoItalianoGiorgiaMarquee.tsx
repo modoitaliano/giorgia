@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { GIORGIA, GiorgiaMark, giorgiaLabelStyle, useElementWidth } from './giorgiaBroadcast.js';
+import { ModoItalianoAccounts } from './ModoItalianoAccounts.js';
 import type { ModoItalianoNewsItem } from './modoItalianoNews.js';
 
 export const MARQUEE_HEIGHT_PX = 96;
@@ -83,7 +84,7 @@ export const ModoItalianoGiorgiaMarquee: React.FC<ModoItalianoGiorgiaMarqueeProp
         <span style={{ ...giorgiaLabelStyle, fontSize: '36px', textShadow: 'none' }}>{LABEL}</span>
       </div>
       <div style={{ ...plateStyle, right: 0, padding: `0 ${GIORGIA.safeX}px 0 34px`, background: GIORGIA.plate, boxShadow: `-30px 0 30px ${GIORGIA.plate}` }}>
-        <span style={{ ...giorgiaLabelStyle, fontSize: '36px', letterSpacing: '0.06em', textTransform: 'none', textShadow: 'none' }}>modoitaliano.fm</span>
+        <ModoItalianoAccounts />
       </div>
     </div>
   );

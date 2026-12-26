@@ -99,6 +99,19 @@ it('changes the marquee stories only when the run starts again', () => {
   expect(queryAllByText('Nota 2')).toHaveLength(2);
 });
 
+it('names the site and each social account in turn beside the marquee', async () => {
+  const { container } = render(<ModoItalianoGiorgiaMarquee items={parseModoItalianoNews(homepage(1))} />);
+  const on = () => container.querySelector('[data-giorgia-marquee-account]')!;
+  const seen: string[] = [];
+  for (let turn = 0; turn < 6; turn += 1) {
+    seen.push(`${on().getAttribute('data-giorgia-marquee-account')} ${on().getAttribute('aria-label')}`);
+    await step(7000);
+  }
+  expect(seen).toEqual(['website modoitaliano.fm', 'instagram @modoitaliano.fm', 'tiktok @modoitaliano.fm', 'twitter @modoitaliano', 'youtube @modoitaliano', 'website modoitaliano.fm']);
+  // Every account is the same word, so only the @ and the .fm come and go.
+  expect(on().textContent).toContain('@modoitaliano.fm');
+});
+
 it('shows one headline with its QR and the song, and fades out on the last one', async () => {
   const items = parseModoItalianoNews(homepage(1));
   const props = { programId: 'p', items, song: { artist: 'Matia Bazar', title: 'Elettrochoc', coverUrl: '' } };
