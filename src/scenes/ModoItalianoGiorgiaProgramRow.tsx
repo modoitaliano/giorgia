@@ -38,6 +38,8 @@ export interface ModoItalianoGiorgiaProgramRowProps {
   audioBus: ProgramAudioBusSource;
   clockProps?: ModoItalianoGiorgiaProgramRowClockProps;
   chyronProps?: ModoItalianoGiorgiaProgramRowChyronProps;
+  /** How far the row stands above its usual place, to clear a band along the bottom edge. */
+  bottomInset?: number;
 }
 
 /** Alcántara's toBoolean: booleans as they are, non-zero numbers, and the usual words; anything else is the fallback. */
@@ -63,7 +65,8 @@ export const ModoItalianoGiorgiaProgramRow: React.FC<ModoItalianoGiorgiaProgramR
   songSequence,
   audioBus,
   clockProps = {},
-  chyronProps = {}
+  chyronProps = {},
+  bottomInset = 0
 }) => {
   const showChyron = toBoolean(chyronProps.show, true);
   const clockCommonProps = {
@@ -90,7 +93,7 @@ export const ModoItalianoGiorgiaProgramRow: React.FC<ModoItalianoGiorgiaProgramR
       <div
         data-program-row='giorgia'
         className='absolute z-[950] flex items-end gap-12'
-        style={{ left: `${GIORGIA.safeX}px`, right: `${GIORGIA.safeX}px`, bottom: `${GIORGIA.safeBottom}px` }}
+        style={{ left: `${GIORGIA.safeX}px`, right: `${GIORGIA.safeX}px`, bottom: `${GIORGIA.safeBottom + bottomInset}px`, transition: 'bottom 450ms cubic-bezier(0.2, 0.8, 0.2, 1)' }}
       >
         {/*
           The headline keeps at least half the row, so a long now-playing title cannot squeeze it out.

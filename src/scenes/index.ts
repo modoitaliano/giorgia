@@ -31,6 +31,13 @@ export type {
   ModoItalianoGiorgiaProgramRowClockProps,
   ModoItalianoGiorgiaProgramRowChyronProps,
 } from "./ModoItalianoGiorgiaProgramRow.js";
+// The site's stories on the program output: the marquee, and the headlines at the top of the hour.
+export { ModoItalianoGiorgiaMarquee, MARQUEE_HEIGHT_PX } from "./ModoItalianoGiorgiaMarquee.js";
+export type { ModoItalianoGiorgiaMarqueeProps } from "./ModoItalianoGiorgiaMarquee.js";
+export { ModoItalianoGiorgiaHeadlines } from "./ModoItalianoGiorgiaHeadlines.js";
+export type { ModoItalianoGiorgiaHeadlinesProps } from "./ModoItalianoGiorgiaHeadlines.js";
+export { useModoItalianoNews, headlineAt, parseModoItalianoNews, HEADLINE_MS, MODOITALIANO_NEWS_URL } from "./modoItalianoNews.js";
+export type { ModoItalianoNewsItem } from "./modoItalianoNews.js";
 export { resolveProgramRow } from "./programRow.js";
 export type {
   ProgramRowPlan,
