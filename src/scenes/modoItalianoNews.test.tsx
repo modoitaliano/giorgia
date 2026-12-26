@@ -30,9 +30,18 @@ it('reads the newest stories, decodes their entities and leaves out the ones it 
     articles: [article(1, { title: 'No, però c&#8217;ho la maglietta' }), article(2, { featuredImage: null }), article(3, { title: '' }), article(4, { categories: [] }), ...homepage(5).articles]
   });
   expect(items).toHaveLength(NEWS_COUNT);
-  expect(items[0]).toEqual({ id: 'id-1', title: 'No, però c’ho la maglietta', excerpt: 'Bajada 1', category: 'Lanzamientos', imageUrl: 'https://cdn.test/1.jpg', url: 'https://modoitaliano.fm/noticias/nota-1' });
+  expect(items[0]).toEqual({ id: 'id-1', title: 'No, però c’ho la maglietta', excerpt: 'Bajada 1', category: 'Lanzamientos', imageUrl: 'https://cdn.test/1.jpg', backdropUrl: 'https://cdn.test/1.jpg', url: 'https://modoitaliano.fm/noticias/nota-1' });
   expect(items[1]).toMatchObject({ id: 'id-4', category: '' });
   expect(parseModoItalianoNews(null)).toEqual([]);
+});
+
+it('takes the smallest copy of a picture that is large enough', () => {
+  const variants = [2048, 1536, 300, 768].map((width) => ({ width, url: `https://cdn.test/${width}.jpg` }));
+  const [large, small] = parseModoItalianoNews({
+    articles: [article(1, { featuredImage: { url: 'https://cdn.test/large.jpg', variants } }), article(2, { featuredImage: { url: 'https://cdn.test/small.jpg', variants: variants.slice(2) } })]
+  });
+  expect(large).toMatchObject({ imageUrl: 'https://cdn.test/1536.jpg', backdropUrl: 'https://cdn.test/300.jpg' });
+  expect(small).toMatchObject({ imageUrl: 'https://cdn.test/small.jpg', backdropUrl: 'https://cdn.test/300.jpg' });
 });
 
 it('gives each story its turn from the top of the hour, and nothing after the last', () => {
@@ -112,7 +121,7 @@ it('names the site and each social account in turn beside the marquee', async ()
   expect(on().textContent).toContain('@modoitaliano.fm');
 });
 
-it('shows one headline with its QR and the song, and fades out on the last one', async () => {
+it('shows one headline with its QR and the song, hands over to the next, and leaves after the last', async () => {
   const items = parseModoItalianoNews(homepage(1));
   const props = { programId: 'p', items, song: { artist: 'Matia Bazar', title: 'Elettrochoc', coverUrl: '' } };
   const { container, rerender } = render(<ModoItalianoGiorgiaHeadlines {...props} index={null} />);
@@ -122,8 +131,14 @@ it('shows one headline with its QR and the song, and fades out on the last one',
   expect(container.textContent).toContain('Nota 2');
   expect(container.textContent).toContain('Matia Bazar · Elettrochoc');
   expect(container.querySelector('[data-giorgia-headlines-qr]')!.getAttribute('data-giorgia-headlines-qr')).toBe('https://modoitaliano.fm/noticias/nota-2');
+  // The next story takes over from this one, each over its own picture.
+  const backdrops = () => [...container.querySelectorAll('[data-giorgia-headlines-backdrop]')].map((picture) => picture.getAttribute('src'));
+  rerender(<ModoItalianoGiorgiaHeadlines {...props} index={2} />);
+  expect(backdrops()).toEqual(['https://cdn.test/2.jpg', 'https://cdn.test/3.jpg']);
+  expect(container.querySelectorAll('[data-giorgia-headlines-qr]')).toHaveLength(1);
+  await step(900);
+  expect(backdrops()).toEqual(['https://cdn.test/3.jpg']);
+  expect(container.textContent).not.toContain('Nota 2');
   rerender(<ModoItalianoGiorgiaHeadlines {...props} song={null} index={null} />);
-  expect(container.textContent).toContain('Nota 2');
-  await step(500);
   expect(container.innerHTML).toBe('');
 });

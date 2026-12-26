@@ -7,6 +7,8 @@ export interface ModoItalianoNewsItem {
   excerpt: string;
   category: string;
   imageUrl: string;
+  /** The same picture, small, for the blurred background. */
+  backdropUrl: string;
   /** The story's public address, for its QR code. */
   url: string;
 }
@@ -17,6 +19,9 @@ export const MODOITALIANO_NEWS_URL = 'https://cdn.modoitaliano.fm/content/homepa
 /** How many of the newest stories the marquee and the headlines carry. */
 export const NEWS_COUNT = 8;
 export const HEADLINE_MS = 8000;
+/** The widths the pictures need: 1008 px on screen, a little more as it moves in; next to nothing under the blur. */
+const PICTURE_PX = 1080;
+const BACKDROP_PX = 300;
 const REFRESH_MS = 5 * 60_000;
 const HOUR_MS = 3_600_000;
 const CLOCK_MS = 250;
@@ -30,6 +35,15 @@ function plainText(value: unknown): string {
 const record = (value: unknown): Record<string, unknown> =>
   value && typeof value === 'object' && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 
+/** The smallest copy of a picture at least that wide; the original when no copy is. Large originals stall the output as they decode. */
+function pictureUrl(image: Record<string, unknown>, original: string, width: number): string {
+  const copies = (Array.isArray(image.variants) ? image.variants : [])
+    .map(record)
+    .filter((copy): copy is { url: string; width: number } => typeof copy.url === 'string' && !!copy.url && typeof copy.width === 'number' && copy.width >= width)
+    .sort((a, b) => a.width - b.width);
+  return copies[0]?.url ?? original;
+}
+
 /** The newest stories of a homepage document; one without a title, a picture or an address is left out. */
 export function parseModoItalianoNews(document: unknown): ModoItalianoNewsItem[] {
   const { articles } = record(document);
@@ -38,7 +52,8 @@ export function parseModoItalianoNews(document: unknown): ModoItalianoNewsItem[]
   for (const value of articles) {
     const article = record(value);
     const title = plainText(article.title);
-    const imageUrl = record(article.featuredImage).url;
+    const image = record(article.featuredImage);
+    const imageUrl = image.url;
     if (!title || typeof imageUrl !== 'string' || !imageUrl || typeof article.url !== 'string' || !article.url) continue;
     const category = Array.isArray(article.categories) ? plainText(record(article.categories[0]).name) : '';
     items.push({
@@ -46,7 +61,8 @@ export function parseModoItalianoNews(document: unknown): ModoItalianoNewsItem[]
       title,
       excerpt: plainText(article.excerpt),
       category,
-      imageUrl,
+      imageUrl: pictureUrl(image, imageUrl, PICTURE_PX),
+      backdropUrl: pictureUrl(image, imageUrl, BACKDROP_PX),
       url: new URL(article.url, SITE_URL).href
     });
     if (items.length === NEWS_COUNT) break;
@@ -80,7 +96,7 @@ export function useModoItalianoNews(enabled: boolean): { items: ModoItalianoNews
           shown.current = latest;
           setItems(latest);
           // Loaded ahead, so no headline opens on an empty picture.
-          for (const { imageUrl } of latest) new Image().src = imageUrl;
+          for (const url of latest.flatMap(({ imageUrl, backdropUrl }) => [imageUrl, backdropUrl])) new Image().src = url;
         }
         latest = null;
       }
