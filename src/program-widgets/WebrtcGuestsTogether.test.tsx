@@ -22,16 +22,42 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-it('places each guest, centring a last row that is not full', () => {
-  expect(guestCells(1)).toEqual([{ left: 0, top: 0, width: 100, height: 100 }]);
-  expect(guestCells(2).map((cell) => [cell.left, cell.width, cell.height])).toEqual([
-    [0, 50, 100],
-    [50, 50, 100],
-  ]);
-  expect(guestCells(3)[2]).toEqual({ left: 25, top: 50, width: 50, height: 50 });
-  expect(guestCells(4)[3]).toEqual({ left: 50, top: 50, width: 50, height: 50 });
-  expect(guestCells(5)[4].left).toBeCloseTo(50);
-  expect(guestCells(6)).toHaveLength(6);
+const places = (count: number, featured?: number | null) => guestCells(count, featured).map(({ left, top, width, height }) => [left, top, width, height].map(Math.round));
+
+it('gives everyone the same weight: columns up to three, then two rows', () => {
+  expect(places(1)).toEqual([[0, 0, 100, 100]]);
+  expect(places(2)).toEqual([[0, 0, 50, 100], [50, 0, 50, 100]]);
+  expect(places(3)).toEqual([[0, 0, 33, 100], [33, 0, 33, 100], [67, 0, 33, 100]]);
+  expect(places(4)).toEqual([[0, 0, 50, 50], [50, 0, 50, 50], [0, 50, 50, 50], [50, 50, 50, 50]]);
+  expect(places(5)).toEqual([[0, 0, 50, 50], [50, 0, 50, 50], [0, 50, 33, 50], [33, 50, 33, 50], [67, 50, 33, 50]]);
+  expect(places(6)).toHaveLength(6);
+});
+
+it('gives a featured guest the left half, whichever they are, with three or five on', () => {
+  expect(places(3, 0)).toEqual([[0, 0, 50, 100], [50, 0, 50, 50], [50, 50, 50, 50]]);
+  expect(places(3, 1)).toEqual([[50, 0, 50, 50], [0, 0, 50, 100], [50, 50, 50, 50]]);
+  expect(places(5, 4)[4]).toEqual([0, 0, 50, 100]);
+  for (const count of [1, 2, 4, 6]) expect(guestCells(count, 0)).toEqual(guestCells(count));
+  expect(guestCells(3, -1)).toEqual(guestCells(3));
+});
+
+it('leaves no gap in any layout', () => {
+  for (let count = 1; count <= 6; count += 1) {
+    for (const featured of [null, 0, count - 1]) {
+      const area = guestCells(count, featured).reduce((sum, { width, height }) => sum + width * height, 0);
+      expect(area).toBeCloseTo(10_000);
+    }
+  }
+});
+
+it('moves guests when another is featured, without remounting anyone', async () => {
+  const featuring = (featured: number | null) => <WebrtcGuestsTogether slots={[1, 2, 3]} featured={featured} renderGuest={(slot) => <Guest slot={slot} />} />;
+  const { container, rerender } = await render(featuring(null));
+  await rerender(featuring(2));
+  expect([box(container, 2).style.left, box(container, 2).style.width, box(container, 2).style.height]).toEqual(['0%', '50%', '100%']);
+  await rerender(featuring(6));
+  expect(parseFloat(box(container, 2).style.width)).toBeCloseTo(100 / 3);
+  expect(mounts).toHaveBeenCalledTimes(3);
 });
 
 it('fills the picture with one guest and shares it between several', async () => {
