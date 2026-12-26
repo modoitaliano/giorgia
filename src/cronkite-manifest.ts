@@ -278,8 +278,10 @@ export const cronkiteManifest = {
       'assets/default-og.png': { source: 'dist/assets/default-og.png', contentType: 'image/png', cacheControl: immutable },
       'assets/giorgia-navigation.js': { source: 'dist/assets/giorgia-navigation.js', contentType: 'text/javascript; charset=utf-8', cacheControl: immutable },
       'assets/mi.svg': { source: 'dist/assets/mi.svg', contentType: 'image/svg+xml', cacheControl: immutable },
-      // The TV standby card: Copacabana shows it whenever the channel is switched on and no feed reaches it.
+      // The TV standby card (a loop, and its first frame as a still): Copacabana shows it whenever the channel
+      // is switched on and no feed reaches it. Rendered by scripts/render-standby.mjs.
       'assets/modoitaliano-tv-standby.png': { source: 'dist/assets/modoitaliano-tv-standby.png', contentType: 'image/png', cacheControl: immutable },
+      'assets/modoitaliano-tv-standby.webm': { source: 'dist/assets/modoitaliano-tv-standby.webm', contentType: 'video/webm', cacheControl: immutable },
     },
     systemPages: [
       {

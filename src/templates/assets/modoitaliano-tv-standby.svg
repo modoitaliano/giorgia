@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- ModoItaliano TV standby card, in the language of the Giorgia bumper (program-widgets.css, "reloj digital"):
-     the MI mark top-left, type set straight on a navy field lit by the blue, magenta and violet lights, one
-     magenta signal rule, square geometry, a hairline lower third with a magenta label.
-     Copacabana shows the PNG rendered from this file (1920x1080) whenever the channel is switched on and no
-     feed reaches it. Render: scripts/render-standby.sh. -->
+<!-- ModoItaliano TV standby card: the MI mark alone, centred, on the navy field of the Giorgia bumper with its
+     blue, magenta and violet lights (program-widgets.css, scene transition "giorgia").
+     Copacabana shows it whenever the channel is switched on and no feed reaches it. scripts/render-standby.mjs
+     renders it twice: a still (modoitaliano-tv-standby.png) and a loop in which the three lights drift
+     (modoitaliano-tv-standby.webm). The lights carry ids so the renderer can move them. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
   <defs>
-    <style>
-      @font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url('../../styles/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); }
-      @font-face { font-family: 'Barlow Condensed'; font-weight: 800; src: url('../../styles/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2'); }
-      @font-face { font-family: 'Barlow'; font-weight: 500; src: url('../../styles/fonts/barlow-latin-500-normal.woff2') format('woff2'); }
-      .label { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 38px; letter-spacing: 0.14em; fill: #ed0076; }
-      .headline { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 232px; letter-spacing: -0.02em; fill: #fff; }
-      .title { font-family: 'Barlow', sans-serif; font-weight: 500; font-size: 44px; fill: #fff; }
-    </style>
     <radialGradient id="blue"><stop offset="0" stop-color="rgb(49,93,225)" stop-opacity="0.72"/><stop offset="0.68" stop-color="rgb(49,93,225)" stop-opacity="0"/></radialGradient>
     <radialGradient id="magenta"><stop offset="0" stop-color="rgb(237,0,118)" stop-opacity="0.68"/><stop offset="0.68" stop-color="rgb(237,0,118)" stop-opacity="0"/></radialGradient>
     <radialGradient id="violet"><stop offset="0" stop-color="rgb(123,43,151)" stop-opacity="0.52"/><stop offset="0.68" stop-color="rgb(123,43,151)" stop-opacity="0"/></radialGradient>
@@ -28,39 +20,24 @@
       <stop offset="1" stop-color="rgb(4,9,30)" stop-opacity="0.36"/>
     </linearGradient>
     <filter id="blur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="8"/></filter>
-    <filter id="rule-glow" x="-600%" y="-10%" width="1300%" height="120%"><feGaussianBlur stdDeviation="15"/></filter>
     <filter id="type-shadow" x="-5%" y="-20%" width="110%" height="150%"><feDropShadow dx="0" dy="8" stdDeviation="17" flood-color="#000" flood-opacity="0.66"/></filter>
   </defs>
 
   <!-- the navy field and its three lights -->
   <rect width="1920" height="1080" fill="rgb(9,16,47)"/>
   <g filter="url(#blur)">
-    <ellipse cx="330" cy="660" rx="550" ry="550" fill="url(#blue)"/>
-    <ellipse cx="1550" cy="210" rx="550" ry="550" fill="url(#magenta)"/>
-    <ellipse cx="1110" cy="1070" rx="550" ry="550" fill="url(#violet)"/>
+    <ellipse id="light-blue" cx="330" cy="660" rx="550" ry="550" fill="url(#blue)"/>
+    <ellipse id="light-magenta" cx="1550" cy="210" rx="550" ry="550" fill="url(#magenta)"/>
+    <ellipse id="light-violet" cx="1110" cy="1070" rx="550" ry="550" fill="url(#violet)"/>
   </g>
   <rect width="1920" height="1080" fill="url(#shade)"/>
   <rect width="1920" height="1080" fill="rgb(10,18,52)" opacity="0.38"/>
   <rect width="1920" height="1080" fill="url(#field)"/>
 
-  <!-- the MI mark, top-left (mi.svg, 595.27 x 206.59, drawn 190 px wide) -->
-  <g transform="translate(82 68) scale(0.3192)" fill="#fff">
+  <!-- the MI mark (mi.svg, 595.27 x 206.59), 600 px wide, centred -->
+  <g transform="translate(660 435.9) scale(1.008)" fill="#fff" filter="url(#type-shadow)">
     <path d="M160.26 103.3c0 44.25-35.88 80.13-80.12 80.13S0 147.55 0 103.3s35.87-80.14 80.14-80.14c44.25 0 80.12 35.88 80.12 80.14Z"/>
     <rect x="211.95" y="23.16" width="160.26" height="160.27"/>
     <path d="m415.46 181.15 89.9-155.71 89.91 155.71H415.46Z"/>
   </g>
-
-  <!-- the message hangs off the magenta rule -->
-  <rect x="82" y="372" width="10" height="330" fill="#ed0076" filter="url(#rule-glow)" opacity="0.3"/>
-  <rect x="82" y="372" width="10" height="330" fill="#ed0076"/>
-  <text x="130" y="402" class="label">MODOITALIANO.TV</text>
-  <g filter="url(#type-shadow)">
-    <text x="124" y="588" class="headline">VOLVEMOS</text>
-    <text x="124" y="776" class="headline" fill-opacity="0.78" style="fill-opacity:0.78">ENSEGUIDA</text>
-  </g>
-
-  <!-- lower third: a hairline, a magenta label, then the title -->
-  <rect x="82" y="930" width="1756" height="2" fill="#fff" opacity="0.4"/>
-  <text x="82" y="992" class="label">EN PAUSA</text>
-  <text x="330" y="994" class="title">La transmisión continúa en instantes</text>
 </svg>
