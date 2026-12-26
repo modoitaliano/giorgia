@@ -109,6 +109,29 @@ function toSingleSongSequence(song: SongPayload): ProgramSongSequence {
   };
 }
 
+const DISSOLVE_CSS = `
+.giorgia-dissolve { position: relative; display: inline-block; white-space: pre; }
+.giorgia-dissolve::before { content: attr(data-previous); position: absolute; left: 0; top: 0; opacity: 0; animation: giorgia-dissolve-out 700ms ease-in-out; }
+.giorgia-dissolve > span { animation: giorgia-dissolve-in 700ms ease-in-out; }
+@keyframes giorgia-dissolve-in { from { opacity: 0; } }
+@keyframes giorgia-dissolve-out { from { opacity: 1; } }
+`;
+
+/**
+ * A piece of text that dissolves into its next value in place. Text that stays the same stays still, so when the clock
+ * goes to another city only what differs changes. The value on its way out is drawn by CSS: it is never in the text.
+ */
+const Dissolve: React.FC<{ value: string }> = ({ value }) => {
+  const [shown, setShown] = useState<{ value: string; previous: string | null }>({ value, previous: null });
+  if (shown.value !== value) setShown({ value, previous: shown.value });
+  if (shown.previous === null) return <>{value}</>;
+  return (
+    <span key={value} className='giorgia-dissolve' data-previous={shown.previous}>
+      <span>{value}</span>
+    </span>
+  );
+};
+
 export const ModoItalianoGiorgiaClock: React.FC<ModoItalianoGiorgiaClockProps> = ({
   programId,
   audioBus: audioBusSource,
@@ -261,7 +284,10 @@ export const ModoItalianoGiorgiaClock: React.FC<ModoItalianoGiorgiaClockProps> =
         {showLogo ? <GiorgiaMark keySafe={keySafe} /> : null}
         {showWorldClocks ? (
           <span style={{ ...giorgiaLabelStyle, color: 'rgba(255,255,255,0.86)', fontVariantNumeric: 'tabular-nums', ...noShadow }}>
-            {timeText} {city.city.toUpperCase()}
+            {[...timeText].map((character, index) => (
+              <Dissolve key={index} value={character} />
+            ))}{' '}
+            <Dissolve value={city.city.toUpperCase()} />
           </span>
         ) : null}
         {showBellIcon ? <span className='giorgia-signal-rule' style={{ display: 'block', width: `${GIORGIA.ruleWidth}px`, height: '34px', background: GIORGIA.signal }} /> : null}
@@ -386,6 +412,7 @@ export const ModoItalianoGiorgiaClock: React.FC<ModoItalianoGiorgiaClockProps> =
 
   return (
     <>
+      {header ? <style>{DISSOLVE_CSS}</style> : null}
       {header}
       {onAir}
     </>
