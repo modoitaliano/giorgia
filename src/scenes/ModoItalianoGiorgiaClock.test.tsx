@@ -70,6 +70,16 @@ it('tours the cities in order and starts again after the last one', () => {
   expect(headerText(view.container)).toBe('16:04 IT');
 });
 
+it('dissolves only what differs between two cities', () => {
+  const view = render(<ModoItalianoGiorgiaClock audioBus={source} programId='p' rotationIntervalMs={1000} />);
+  const changing = () => [...view.container.querySelectorAll('.giorgia-dissolve')].map((part) => `${part.getAttribute('data-previous')}>${part.textContent}`);
+  expect(changing()).toEqual([]);
+  step(1000);
+  expect(changing()).toEqual(['IT>ES']);
+  step(1000);
+  expect(changing()).toEqual(['6>2', 'ES>UY']);
+});
+
 it('shuffles the cities, and shuffles again after each tour', () => {
   vi.spyOn(Math, 'random').mockReturnValue(0);
   const view = render(<ModoItalianoGiorgiaClock audioBus={source} programId='p' shuffleCities rotationIntervalMs={500} />);
