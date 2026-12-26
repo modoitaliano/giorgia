@@ -5,8 +5,8 @@ import { ModoItalianoGiorgiaHeadlines, ModoItalianoGiorgiaMarquee, type ModoItal
 import { HARBOR_LIGHT_TV_PROGRAM } from './harbor-light.fixture.js';
 
 const items: ModoItalianoNewsItem[] = [
-  { id: '1', category: 'Lanzamientos', title: 'The Lighthouse Keepers estrenan «Harbor Light»', excerpt: 'El nuevo sencillo llega a las radios el viernes.', imageUrl: '/assets/default-og.jpg', url: 'https://modoitaliano.fm/lanzamientos/harbor-light' },
-  { id: '2', category: 'Noticias', title: 'El faro abre sus puertas para once conciertos junto al mar', excerpt: 'Las entradas ya están agotadas.', imageUrl: '/assets/default-og.jpg', url: 'https://modoitaliano.fm/noticias/faro' }
+  { id: '1', category: 'Lanzamientos', title: 'The Lighthouse Keepers estrenan «Harbor Light»', excerpt: 'El nuevo sencillo llega a las radios el viernes.', imageUrl: '/assets/default-og.jpg', backdropUrl: '/assets/default-og.jpg', url: 'https://modoitaliano.fm/lanzamientos/harbor-light' },
+  { id: '2', category: 'Noticias', title: 'El faro abre sus puertas para once conciertos junto al mar', excerpt: 'Las entradas ya están agotadas.', imageUrl: '/assets/default-og.jpg', backdropUrl: '/assets/default-og.jpg', url: 'https://modoitaliano.fm/noticias/faro' }
 ];
 
 const stage = (children: React.ReactNode) => {
