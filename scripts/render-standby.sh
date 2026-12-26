@@ -5,6 +5,7 @@ set -eu
 cd "$(dirname "$0")/.."
 chrome="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 "$chrome" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 \
-  --window-size=1920,1080 --default-background-color=000000ff \
+  --window-size=1920,1080 --default-background-color=000000ff --virtual-time-budget=4000 \
+  --allow-file-access-from-files \
   --screenshot="$PWD/src/templates/assets/modoitaliano-tv-standby.png" \
   "file://$PWD/src/templates/assets/modoitaliano-tv-standby.svg" >/dev/null 2>&1
