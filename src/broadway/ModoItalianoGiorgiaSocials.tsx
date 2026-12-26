@@ -11,13 +11,13 @@ const SOCIAL_ICON_PATHS: Record<SocialNetwork, string> = {
   tiktok: 'M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 1 1-2-2.76v-3.5a6.33 6.33 0 1 0 5.45 6.26V8.73a8.16 8.16 0 0 0 4.77 1.52V6.8c-.34 0-.67-.04-1-.11z'
 };
 
-const SocialIcon: React.FC<{ network: SocialNetwork }> = ({ network }) => (
-  <svg aria-hidden='true' viewBox='0 0 24 24' fill='currentColor' style={{ width: '28px', height: '28px', flex: '0 0 auto' }}>
+const SocialIcon: React.FC<{ network: SocialNetwork; size?: number }> = ({ network, size = 28 }) => (
+  <svg aria-hidden='true' viewBox='0 0 24 24' fill='currentColor' style={{ width: `${size}px`, height: `${size}px`, flex: '0 0 auto' }}>
     <path d={SOCIAL_ICON_PATHS[network]} />
   </svg>
 );
 
-const WebsiteIcon: React.FC = () => (
+const WebsiteIcon: React.FC<{ size?: number }> = ({ size = 28 }) => (
   <svg
     aria-hidden='true'
     viewBox='0 0 24 24'
@@ -26,12 +26,24 @@ const WebsiteIcon: React.FC = () => (
     strokeWidth='1.8'
     strokeLinecap='round'
     strokeLinejoin='round'
-    style={{ width: '28px', height: '28px', flex: '0 0 auto' }}
+    style={{ width: `${size}px`, height: `${size}px`, flex: '0 0 auto' }}
   >
     <circle cx='12' cy='12' r='9' />
     <path d='M3 12h18M12 3c2.25 2.47 3.4 5.47 3.4 9s-1.15 6.53-3.4 9M12 3c-2.25 2.47-3.4 5.47-3.4 9s1.15 6.53 3.4 9' />
   </svg>
 );
+
+/** Where ModoItaliano is found: the site and every account, with the name each one goes by. */
+export const MODOITALIANO_ACCOUNTS: ReadonlyArray<{ network: SocialNetwork | 'website'; name: string }> = [
+  { network: 'website', name: 'modoitaliano.fm' },
+  { network: 'instagram', name: '@modoitaliano.fm' },
+  { network: 'tiktok', name: '@modoitaliano.fm' },
+  { network: 'twitter', name: '@modoitaliano' },
+  { network: 'youtube', name: '@modoitaliano' }
+];
+
+export const ModoItalianoAccountIcon: React.FC<{ network: SocialNetwork | 'website'; size: number }> = ({ network, size }) =>
+  network === 'website' ? <WebsiteIcon size={size} /> : <SocialIcon network={network} size={size} />;
 
 interface ModoItalianoGiorgiaSocialsProps {
   fontSize?: string;
