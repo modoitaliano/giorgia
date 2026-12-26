@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 
 /** A scene shows up to this many guests together. */
 export const GUESTS_TOGETHER_MAX = 6;
@@ -44,6 +44,25 @@ export function guestCells(count: number, featured: number | null = null): Guest
   return others;
 }
 
+/** How much of the width a shared screen takes; the guests are a column in the rest. */
+const SCREEN_WIDTH = 76;
+
+/**
+ * Where things sit while a guest's screen is shown: the screen large on the left, never cropped, and every guest the
+ * same size in a column on the right, centred when they do not fill it. What is left over is the brand's background.
+ */
+export function screenCells(count: number): { screen: GuestCell; guests: GuestCell[] } {
+  const height = Math.min(50, 100 / Math.max(1, count));
+  const top = (100 - height * count) / 2;
+  return {
+    screen: cell(0, 0, SCREEN_WIDTH, 100),
+    guests: Array.from({ length: count }, (_, index) => cell(SCREEN_WIDTH, top + index * height, 100 - SCREEN_WIDTH, height)),
+  };
+}
+
+/** Behind a shared screen: ModoItaliano's navy, never black. */
+const SCREEN_BACKGROUND = 'radial-gradient(120% 120% at 20% 10%, #24357f 0%, #131f57 45%, #070d2b 100%)';
+
 export interface WebrtcGuestsTogetherProps {
   /** The guest slots on the picture, in the order they share it. */
   slots: number[];
@@ -51,6 +70,13 @@ export interface WebrtcGuestsTogetherProps {
   featured?: number | null;
   /** The picture of one slot: the host passes a WebrtcGuestSource with its credentials and audio. */
   renderGuest: (slot: number) => ReactNode;
+  /** The guest's screen share to show beside them, by a key that changes with every share; none is guests alone. */
+  screen?: string | null;
+  /**
+   * The picture of that screen: a WebrtcGuestSource with `screenTrack` and the `onLive` given here. The layout makes
+   * room for it only while it is live, so a share that has not arrived, or has ended, leaves the guests as they were.
+   */
+  renderScreen?: (onLive: (live: boolean) => void) => ReactNode;
   /** A guest kept connected but not shown (their Program picture is routed off). */
   hidden?: (slot: number) => boolean;
 }
@@ -60,10 +86,13 @@ export interface WebrtcGuestsTogetherProps {
  * one who joins fades in where they belong, one who leaves fades out while the others close up. Each guest is
  * keyed by slot, so those who stay keep their connection: nothing reconnects when the count changes.
  */
-export function WebrtcGuestsTogether({ slots, featured = null, renderGuest, hidden }: WebrtcGuestsTogetherProps) {
-  const cells = guestCells(slots.length, featured === null ? null : slots.indexOf(featured));
+export function WebrtcGuestsTogether({ slots, featured = null, screen = null, renderScreen, renderGuest, hidden }: WebrtcGuestsTogetherProps) {
+  const [live, setLive] = useState<string | null>(null);
+  const onLive = useCallback((now: boolean) => setLive((current) => (now ? screen : current === screen ? null : current)), [screen]);
+  const screenOn = screen !== null && renderScreen !== undefined && live === screen;
+  const cells = screenOn ? screenCells(slots.length).guests : guestCells(slots.length, featured === null ? null : slots.indexOf(featured));
   const key = slots.join(',');
-  const layout = `${key}|${featured}`;
+  const layout = `${key}|${featured}|${screenOn}`;
   // Guests who just left stay mounted, fading, for one move. They are found while rendering, not after it, so a
   // guest who leaves is never unmounted and mounted again: their picture fades, it does not go black first.
   const [shown, setShown] = useState({ layout, slots, cells });
@@ -107,7 +136,7 @@ export function WebrtcGuestsTogether({ slots, featured = null, renderGuest, hidd
         width: `${cell.width}%`,
         height: `${cell.height}%`,
         // A thin black line between guests, none around a guest alone.
-        padding: shared ? '0.12vw' : 0,
+        padding: screenOn ? '0.3vw' : shared ? '0.12vw' : 0,
         boxSizing: 'border-box',
         overflow: 'hidden',
         opacity: visible ? 1 : 0,
@@ -122,7 +151,16 @@ export function WebrtcGuestsTogether({ slots, featured = null, renderGuest, hidd
   );
 
   return (
-    <div data-guest-count={slots.length} style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: shared ? '#000' : undefined }}>
+    <div data-guest-count={slots.length} style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: screenOn ? SCREEN_BACKGROUND : shared ? '#000' : undefined }}>
+      {screen !== null && renderScreen ? (
+        <div
+          key={`screen-${screen}`}
+          data-guest-screen={screenOn ? 'live' : 'waiting'}
+          style={{ position: 'absolute', left: 0, top: 0, width: `${SCREEN_WIDTH}%`, height: '100%', padding: '1vw', boxSizing: 'border-box', opacity: screenOn ? 1 : 0, transition: `opacity ${GUEST_MOVE_MS}ms ${EASE}` }}
+        >
+          <div style={{ position: 'relative', width: '100%', height: '100%' }}>{renderScreen(onLive)}</div>
+        </div>
+      ) : null}
       {/* One keyed list: a guest who starts to leave moves within it and is not remounted, so they fade with their picture. */}
       {[...fading.map(({ slot, cell }) => box(slot, cell, false, true)), ...slots.map((slot, index) => box(slot, cells[index], entered.has(slot), false))]}
     </div>

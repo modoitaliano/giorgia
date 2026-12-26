@@ -24,6 +24,7 @@ it("exports every program widget under its Bleecker name", () => {
       "GUESTS_TOGETHER_MAX",
       "guestCells",
       "guestGrid",
+    "screenCells",
       "Scoreboard",
       "CornerBug",
       "SceneTransitionOverlay",

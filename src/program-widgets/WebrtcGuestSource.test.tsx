@@ -340,3 +340,73 @@ it('never shows one slot the frame of another', async () => {
   await act(async () => rooms[rooms.length - 1].handlers.connectionStateChanged('reconnecting'));
   expect(container.querySelector('[data-video-held]')).toBeNull();
 });
+
+/** A guest in slot 1 sharing their screen, with its sound, beside their camera and microphone. */
+const sharingGuest = () => {
+  const made = (kind: string, source: string, trackSid: string) => ({
+    kind,
+    source,
+    trackSid,
+    isMuted: false,
+    track: { kind, attach: vi.fn(), detach: vi.fn(), mediaStreamTrack: { id: trackSid } },
+  });
+  const camera = made('video', 'camera', 'TR_cam');
+  const microphone = made('audio', 'microphone', 'TR_mic');
+  const screen = made('video', 'screen_share', 'TR_screen');
+  const sound = made('audio', 'screen_share_audio', 'TR_sound');
+  const guest = {
+    identity: 'guest-a',
+    metadata: JSON.stringify({ slotNumber: 1 }),
+    trackPublications: new Map([camera, microphone, screen, sound].map((publication) => [publication.trackSid, publication])),
+  };
+  return { guest, camera, microphone, screen, sound };
+};
+const enter = async (guest: unknown) => {
+  await eventually(() => expect(rooms[0].connect).toHaveBeenCalled());
+  rooms[0].remoteParticipants.set('guest-a', guest);
+  await act(async () => {
+    rooms[0].handlers.connectionStateChanged('connected');
+    rooms[0].handlers.participantConnected();
+  });
+};
+
+it('never lets a shared screen or its sound replace the guest', async () => {
+  const { guest, camera, microphone, screen, sound } = sharingGuest();
+  await render(<WebrtcGuestSource getCredentials={credentials} slotNumber={1} />);
+  await enter(guest);
+  expect([camera, microphone, screen, sound].map(({ track }) => track.attach.mock.calls.length)).toEqual([1, 1, 0, 0]);
+  await act(async () => {
+    rooms[0].handlers.trackSubscribed(screen.track, screen, guest);
+    rooms[0].handlers.trackMuted(screen, guest);
+    rooms[0].handlers.trackUnsubscribed(screen.track, screen, guest);
+  });
+  expect(screen.track.attach).not.toHaveBeenCalled();
+  expect(camera.track.detach).not.toHaveBeenCalled();
+});
+
+it('shows the one screen it is asked for, says when it is there, and holds nothing when it ends', async () => {
+  const { guest, camera, microphone, screen, sound } = sharingGuest();
+  const onScreenLive = vi.fn();
+  const { container } = await render(<WebrtcGuestSource getCredentials={credentials} slotNumber={1} screenTrack='TR_screen' onScreenLive={onScreenLive} />);
+  await enter(guest);
+  expect([camera, microphone, screen, sound].map(({ track }) => track.attach.mock.calls.length)).toEqual([0, 0, 1, 1]);
+  expect(onScreenLive).toHaveBeenLastCalledWith(true);
+  expect(container.querySelector('video')!.style.objectFit).toBe('contain');
+  // As LiveKit does it: the share is still listed, with its track, while its end is announced.
+  await act(async () => rooms[0].handlers.trackUnsubscribed(screen.track, screen, guest));
+  expect(onScreenLive).toHaveBeenLastCalledWith(false);
+  expect(screen.track.attach).toHaveBeenCalledTimes(1);
+  expect(screen.track.detach).toHaveBeenCalledTimes(1);
+  expect(sound.track.attach).toHaveBeenCalledTimes(1);
+  expect(container.querySelector('[data-video-held]')).toBeNull();
+});
+
+it('shows and plays nothing of a different share', async () => {
+  const { guest, screen, sound } = sharingGuest();
+  const onScreenLive = vi.fn();
+  await render(<WebrtcGuestSource getCredentials={credentials} slotNumber={1} screenTrack='TR_earlier' onScreenLive={onScreenLive} />);
+  await enter(guest);
+  expect(screen.track.attach).not.toHaveBeenCalled();
+  expect(sound.track.attach).not.toHaveBeenCalled();
+  expect(onScreenLive).not.toHaveBeenCalledWith(true);
+});

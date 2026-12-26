@@ -31,14 +31,28 @@ export interface WebrtcGuestSourceProps {
   pan?: unknown;
   showStatus?: unknown;
   suppressAudio?: boolean;
+  /**
+   * Shows the slot's shared screen instead of the guest: the sid of that one screen-share track. A later share has
+   * another sid, so it is never shown by a source meant for the first. Its sound plays only while its picture is
+   * there, and nothing is held on screen when it ends.
+   */
+  screenTrack?: string;
+  /** Told when the shared screen of `screenTrack` starts and stops being there. Pass a stable reference. */
+  onScreenLive?: (live: boolean) => void;
   /** Optional host-owned output bus for the received guest audio. */
   audioOutput?: ProgramAudioOutputPort;
 }
+
+/** LiveKit's names for what a guest shares of their computer. */
+const SCREEN_VIDEO = 'screen_share';
+const SCREEN_AUDIO = 'screen_share_audio';
 
 /**
  * Shows the guest in one slot of a WebRTC room, with its audio and a connection status card.
  * Participants are matched by an identity prefix of `guest-` and a `slotNumber` in their metadata, or by
  * `participantIdentity` when it is given.
+ * A guest's shared screen never takes the place of their camera, nor its sound that of their microphone: it is shown
+ * only by a source given that share's `screenTrack`.
  * When the guest's video is lost (gone, muted or the room is lost) the last frame stays on screen,
  * with no status card over it, until live video returns; audio is left as it is.
  */
@@ -52,6 +66,8 @@ export function WebrtcGuestSource({
   suppressAudio = false,
   audioOutput,
   participantIdentity,
+  screenTrack,
+  onScreenLive,
 }: WebrtcGuestSourceProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -71,8 +87,9 @@ export function WebrtcGuestSource({
     audioOutput && audioTrack && !suppressAudio &&
     (attachmentAttempt?.track !== audioTrack || attachmentAttempt.output !== audioOutput),
   );
-  // A guest is one voice; a source shown by identity may carry stereo, which is kept.
-  const panned = usePannedAudio(suppressAudio || attached || attachmentPending ? null : audioTrack, position, gain, !participantIdentity);
+  // A guest is one voice; a source shown by identity, or a screen's sound, may carry stereo, which is kept.
+  const mono = !participantIdentity && !screenTrack;
+  const panned = usePannedAudio(suppressAudio || attached || attachmentPending ? null : audioTrack, position, gain, mono);
 
   useEffect(() => {
     if (!audioOutput || !audioTrack || suppressAudio) {
@@ -84,7 +101,7 @@ export function WebrtcGuestSource({
     const attachment = audioOutput.attachTrack('stream', audioTrack, {
       gain,
       pan: position,
-      mono: !participantIdentity,
+      mono,
     });
     setAttachmentAttempt({ track: audioTrack, output: audioOutput });
     attachmentRef.current = attachment;
@@ -96,7 +113,7 @@ export function WebrtcGuestSource({
       setAttachmentAttempt(null);
       setAttached(false);
     };
-  }, [audioOutput, audioTrack, suppressAudio, participantIdentity]);
+  }, [audioOutput, audioTrack, suppressAudio, mono]);
 
   useEffect(() => {
     attachmentRef.current?.setPan(position);
@@ -108,7 +125,14 @@ export function WebrtcGuestSource({
     const video = videoRef.current as HTMLVideoElement;
     // A room being left still reports its tracks going; that is not this source losing its video.
     const lost = () => {
-      if (!cancelled) hold();
+      if (cancelled) return;
+      // A screen that is gone is taken off the picture, not frozen on it.
+      if (screenTrack) onScreenLive?.(false);
+      else hold();
+    };
+    const live = () => {
+      release();
+      if (screenTrack) onScreenLive?.(true);
     };
     const room = new Room({ adaptiveStream: true, dynacast: false });
     const isTarget = (participant: RemoteParticipant) => {
@@ -121,15 +145,24 @@ export function WebrtcGuestSource({
         return false;
       }
     };
+    /** Whether a track is one this source shows: a shared screen only when it is the one asked for. */
+    const isWanted = (publication: RemoteTrackPublication | undefined, participant: RemoteParticipant, leaving?: RemoteTrackPublication) => {
+      const source = String(publication?.source ?? '');
+      if (!screenTrack) return participantIdentity !== undefined || (source !== SCREEN_VIDEO && source !== SCREEN_AUDIO);
+      if (source === SCREEN_VIDEO) return publication?.trackSid === screenTrack;
+      return source === SCREEN_AUDIO && Array.from(participant.trackPublications.values()).some((shared) => shared !== leaving && shared.trackSid === screenTrack);
+    };
     const hasLiveVideo = (participant: RemoteParticipant) =>
-      Array.from(participant.trackPublications.values()).some((publication) => publication.track?.kind === Track.Kind.Video && !publication.isMuted);
+      Array.from(participant.trackPublications.values()).some(
+        (publication) => publication.track?.kind === Track.Kind.Video && !publication.isMuted && isWanted(publication, participant),
+      );
     const attach = (track: RemoteTrack, _publication: RemoteTrackPublication, participant: RemoteParticipant) => {
-      if (!isTarget(participant)) return;
+      if (!isTarget(participant) || !isWanted(_publication, participant)) return;
       setHasGuest(true);
       if (track.kind === Track.Kind.Video && videoRef.current) {
         track.attach(videoRef.current);
         // A muted video track brings no picture yet; the held frame stays until it is unmuted.
-        if (!_publication?.isMuted) release();
+        if (!_publication?.isMuted) live();
       }
       if (track.kind === Track.Kind.Audio && audioRef.current) {
         // Attached even when Web Audio plays it: the element is what keeps the track flowing.
@@ -137,36 +170,44 @@ export function WebrtcGuestSource({
         setAudioTrack(track.mediaStreamTrack ?? null);
       }
     };
-    const refresh = () => {
+    /**
+     * `leaving` is a track being unsubscribed: LiveKit still lists it, with its track, while it says so. Attached
+     * again it would stay on the element, and the browser gives the guest's next share that same track.
+     */
+    const refresh = (leaving?: RemoteTrackPublication) => {
       const target = Array.from(room.remoteParticipants.values()).find(isTarget);
       setHasGuest(Boolean(target));
       target?.trackPublications.forEach((publication) => {
-        if (publication.track) attach(publication.track, publication, target);
+        if (publication !== leaving && publication.track && isWanted(publication, target, leaving)) attach(publication.track, publication, target);
       });
     };
     room.on(RoomEvent.ConnectionStateChanged, (state: ConnectionState) => {
       if (state !== ConnectionState.Connected) lost();
       // A resumed connection keeps its tracks, so nothing is attached again.
-      else if (Array.from(room.remoteParticipants.values()).some((participant) => isTarget(participant) && hasLiveVideo(participant))) release();
+      else if (Array.from(room.remoteParticipants.values()).some((participant) => isTarget(participant) && hasLiveVideo(participant))) live();
       setConnectionState(state);
     });
     room.on(RoomEvent.TrackMuted, (publication, participant) => {
-      if (publication.kind === Track.Kind.Video && isTarget(participant as RemoteParticipant)) lost();
+      if (publication.kind === Track.Kind.Video && isTarget(participant as RemoteParticipant) && isWanted(publication as RemoteTrackPublication, participant as RemoteParticipant)) lost();
     });
     room.on(RoomEvent.TrackUnmuted, (publication, participant) => {
-      if (publication.kind === Track.Kind.Video && isTarget(participant as RemoteParticipant)) release();
+      if (publication.kind === Track.Kind.Video && isTarget(participant as RemoteParticipant) && isWanted(publication as RemoteTrackPublication, participant as RemoteParticipant)) live();
     });
     room.on(RoomEvent.TrackSubscribed, attach);
-    room.on(RoomEvent.TrackUnsubscribed, (track, _publication, participant) => {
-      if (isTarget(participant)) {
-        if (track.kind === Track.Kind.Video) lost();
-        else setAudioTrack(null);
+    room.on(RoomEvent.TrackUnsubscribed, (track, publication, participant) => {
+      // A screen's sound may go after its picture, when it is recognised by its source alone.
+      const mine = isWanted(publication, participant) || (Boolean(screenTrack) && String(publication?.source ?? '') === SCREEN_AUDIO);
+      if (isTarget(participant) && mine) {
+        if (track.kind === Track.Kind.Video) {
+          lost();
+          if (screenTrack) setAudioTrack(null);
+        } else setAudioTrack(null);
         track.detach();
-        refresh();
+        refresh(publication);
       }
     });
-    room.on(RoomEvent.ParticipantConnected, refresh);
-    room.on(RoomEvent.ParticipantDisconnected, refresh);
+    room.on(RoomEvent.ParticipantConnected, () => refresh());
+    room.on(RoomEvent.ParticipantDisconnected, () => refresh());
 
     const connect = async () => {
       const credentials = await getCredentials();
@@ -183,10 +224,11 @@ export function WebrtcGuestSource({
       room.disconnect();
       // The element is reused for the next source, which must not show, or hold, this one's picture.
       video.srcObject = null;
+      if (screenTrack) onScreenLive?.(false);
       setAudioTrack(null);
       forget();
     };
-  }, [getCredentials, normalizedSlot, participantIdentity, hold, release, forget]);
+  }, [getCredentials, normalizedSlot, participantIdentity, screenTrack, onScreenLive, hold, release, forget]);
 
   useEffect(() => {
     // The audio element is always rendered while this effect runs, so it is read directly.
@@ -196,8 +238,8 @@ export function WebrtcGuestSource({
   }, [gain, suppressAudio, panned, attached, attachmentPending]);
 
   return (
-    <div className='absolute inset-0 overflow-hidden bg-black' data-video-held={held || undefined}>
-      <video ref={videoRef} autoPlay playsInline className='h-full w-full bg-black' style={{ objectFit: objectFit === 'contain' ? 'contain' : 'cover' }} />
+    <div className={`absolute inset-0 overflow-hidden ${screenTrack ? '' : 'bg-black'}`} data-video-held={held || undefined}>
+      <video ref={videoRef} autoPlay playsInline className={`h-full w-full ${screenTrack ? '' : 'bg-black'}`} style={{ objectFit: screenTrack || objectFit === 'contain' ? 'contain' : 'cover' }} />
       <canvas
         ref={canvasRef}
         aria-hidden
@@ -205,7 +247,7 @@ export function WebrtcGuestSource({
         style={{ display: held ? 'block' : 'none', objectFit: objectFit === 'contain' ? 'contain' : 'cover' }}
       />
       <audio ref={audioRef} autoPlay playsInline muted={suppressAudio || attached || attachmentPending || panned || gain <= 0.0001} />
-      {showStatus !== false && !held && (connectionState !== ConnectionState.Connected || !hasGuest) ? (
+      {showStatus !== false && !screenTrack && !held && (connectionState !== ConnectionState.Connected || !hasGuest) ? (
         <div className='absolute inset-0 flex items-center justify-center bg-zinc-950 text-center text-white'>
           <div>
             <div className={`mx-auto mb-3 h-3 w-3 rounded-full ${connectionState === ConnectionState.Connected ? 'bg-amber-400' : 'animate-pulse bg-sky-400'}`} />

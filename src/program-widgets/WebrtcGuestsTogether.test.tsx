@@ -1,6 +1,6 @@
 import { act, useEffect } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { GUEST_MOVE_MS, WebrtcGuestsTogether, guestCells } from './WebrtcGuestsTogether.js';
+import { GUEST_MOVE_MS, WebrtcGuestsTogether, guestCells, screenCells } from './WebrtcGuestsTogether.js';
 import { render } from '../scenes/testing/videoHelpers.js';
 
 const mounts = vi.fn();
@@ -97,4 +97,47 @@ it('keeps a routed-off guest connected but out of sight', async () => {
   expect(box(container, 2).style.visibility).toBe('hidden');
   expect(box(container, 2).dataset.routeHidden).toBe('true');
   expect(box(container, 1).style.visibility).toBe('');
+});
+
+it('puts a shared screen large on the left with every guest in a column beside it', () => {
+  for (let count = 1; count <= 6; count += 1) {
+    const { screen, guests } = screenCells(count);
+    expect(guests).toHaveLength(count);
+    for (const { left, width, top, height } of guests) {
+      expect(left).toBe(screen.width);
+      expect(left + width).toBe(100);
+      expect(top).toBeGreaterThanOrEqual(-0.001);
+      expect(top + height).toBeLessThanOrEqual(100.001);
+    }
+  }
+  expect(screenCells(1).guests[0]).toMatchObject({ top: 25, height: 50 });
+});
+
+it('makes room for a screen only while it is there, and never for a share it was not given', async () => {
+  let live: (now: boolean) => void = () => undefined;
+  const sharing = (screen: string | null) => (
+    <WebrtcGuestsTogether
+      slots={[1, 2, 3]}
+      featured={1}
+      screen={screen}
+      renderScreen={(onLive) => {
+        live = onLive;
+        return <span>screen</span>;
+      }}
+      renderGuest={(slot) => <Guest slot={slot} />}
+    />
+  );
+  const { container, rerender } = await render(sharing('TR_a'));
+  const state = () => container.querySelector<HTMLElement>('[data-guest-screen]')?.dataset.guestScreen;
+  expect([state(), box(container, 1).style.width]).toEqual(['waiting', '50%']);
+  await act(async () => live(true));
+  expect([state(), box(container, 1).style.left, box(container, 1).style.width]).toEqual(['live', '76%', '24%']);
+  await act(async () => live(false));
+  expect([state(), box(container, 1).style.width]).toEqual(['waiting', '50%']);
+  await act(async () => live(true));
+  await rerender(sharing('TR_b'));
+  expect([state(), box(container, 1).style.width]).toEqual(['waiting', '50%']);
+  await rerender(sharing(null));
+  expect(state()).toBeUndefined();
+  expect(mounts).toHaveBeenCalledTimes(3);
 });
